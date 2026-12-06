@@ -1,4 +1,4 @@
 PyYAML==6.0.4
-playwright==1.65.2
+playwright==1.65.3
 ruff==0.17.6
 segno==1.6.6
