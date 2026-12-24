@@ -1,6 +1,6 @@
 # AI Capability Governance and Implementation
 
-[![Version](https://img.shields.io/badge/version-3.5.0-1b41d8)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.5.1-1b41d8)](CHANGELOG.md)
 [![Checks](https://github.com/cyberdudeuk/ai-capability-governance/actions/workflows/checks.yml/badge.svg)](https://github.com/cyberdudeuk/ai-capability-governance/actions/workflows/checks.yml)
 [![gds-dtx readiness: ready with exceptions, 10 of 10 GDS Way MUST checks met](docs/conformance/badge.svg)](docs/conformance/report.md)
 [![WCAG 2.2 AA target](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA%20target-00703c)](ACCESSIBILITY.md)
@@ -30,7 +30,7 @@ officer, security team or legal advice.
 
 | | |
 |---|---|
-| **Version** | 3.5.0, 24 December 2026 ([what changed](CHANGELOG.md)) |
+| **Version** | 3.5.1, 24 December 2026 ([what changed](CHANGELOG.md)) |
 | **Review** | Last reviewed 13 November 2026 ([record](docs/content-review-2026-11-13.md)). Next review due 13 February 2027 |
 
 ## Beginner
@@ -68,6 +68,8 @@ sections below. To help, read [CONTRIBUTING.md](CONTRIBUTING.md): every factual 
 | `tools/check_site.py` | Static checks, each naming the defect it prevents ([defect register](docs/defect-register.md)) |
 | `tools/check_browser.py` | Browser checks in Chrome at 1280, 390 and 320px, including search, one view at a time and accessibility |
 | `tools/build_playbook.py` | Rebuilds the playbook, common questions, menus and drawer |
+| `data/signals-public.json` | Which signals the public copy holds back, and why, and which cite the primary source |
+| `tools/sync_signals.py` | Copies the master register here and applies those decisions |
 | `tools/build_signals.py` | Rebuilds the Signals section from the register; never edit that section by hand |
 | `tools/health.py` | Weekly health run: review date and signals freshness |
 | `tools/digest.py`, `tools/triage.py`, `tools/trials.py` | Estate routines: they report and label, never change content |
@@ -94,7 +96,7 @@ Every workflow is declared in [`ops/automation.yaml`](ops/automation.yaml) with 
 only): checks on every pull request, a Monday health run and digest, weekday triage, labels as code, CodeQL, OpenSSF
 Scorecard and dependency review. Nothing merges itself. The kill switch is the repository variable `AUTOMATION` set to
 `off`. Near misses go in the [occurrence form](https://github.com/cyberdudeuk/ai-capability-governance/issues/new?template=occurrence.yml), without blame.
-The weekly signals scan runs outside the repository and proposes its update as a pull request.
+The weekly signals scan runs outside the repository. Its update arrives as a pull request once its scheduled task has the prompt in `ops/signals-scan-prompt.md` (D-52).
 
 </details>
 

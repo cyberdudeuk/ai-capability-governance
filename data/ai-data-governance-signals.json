@@ -1,7 +1,7 @@
 {
-  "register": "BOT AI and data governance signals",
-  "version": "1.5.0",
-  "scanned": "2026-11-23",
+  "register": "AI and data governance signals",
+  "version": "1.9.0",
+  "scanned": "2026-12-21",
   "method": "WebSearch restricted to linkedin.com; LinkedIn refuses automated page fetches, so every entry is drawn from search-indexed text of a public profile, post or article, not from the opened post. Exception: an item whose evidence field says it was read at its own source (S28) was.",
   "pending": [],
   "items": [
@@ -18,7 +18,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/lee-stockwell-727889190/",
       "summary": "Activity highlights George Bettsworth, Head of Data Science at the Foreign, Commonwealth and Development Office, putting AI progress down to good governance, with the argument that governance should sit at the data layer rather than in each application. Also trails an Innovation 2026 panel with Sue Bateman (Defra CDO), Jacqui Leggetter (DWP) and Aimee Smith (Government Chief Data Officer).",
-      "relevance": "Direct UK government voices on governing AI through the data estate; supports BOT's position that agent governance starts with data governance.",
+      "relevance": "Direct UK government voices on governing AI through the data estate; supports this toolkit's position that agent governance starts with data governance.",
       "caution": "Vendor-hosted content; the FCDO view is relayed by the vendor, not quoted from FCDO.",
       "commercialInterest": true
     },
@@ -36,8 +36,8 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/elizabeth-seger-5209797b/",
       "summary": "Argues AI governance is shifting from principles to implementation and that governance capacity is what lets organisations adopt AI agents safely. Points to the UK Government's Trusted Third-Party AI Assurance Roadmap (September 2025), tied to commitment 29 of the AI Opportunities Action Plan.",
-      "relevance": "Links BOT's assurance pages to a named UK policy instrument and commitment number.",
-      "caution": "Roadmap and commitment number should be checked against GOV.UK before citing in BOT's evidence base.",
+      "relevance": "Links this toolkit's assurance pages to a named UK policy instrument and commitment number.",
+      "caution": "Roadmap and commitment number should be checked against GOV.UK before citing in this toolkit's evidence base.",
       "commercialInterest": false
     },
     {
@@ -53,7 +53,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/usman-ikhlaq/",
       "summary": "Profile lists a techUK report he authored on moving agentic AI beyond pilots to responsible deployment at scale across the UK economy, including how oversight and accountability keep pace.",
-      "relevance": "UK industry baseline for agent oversight; a comparator for BOT's agent governance playbook.",
+      "relevance": "UK industry baseline for agent oversight; a comparator for this toolkit's agent governance playbook.",
       "caution": "Report itself not read; summary is from the profile listing.",
       "commercialInterest": false
     },
@@ -71,7 +71,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/company/ai-security-institute",
       "summary": "AISI's page links to NCSC guidance on managing the cyber risk of agentic AI and to its Alignment Red Team work. The page describes AISI as part of the Cabinet Office.",
-      "relevance": "Authoritative UK security sources BOT should cite for agent permissions and runtime controls.",
+      "relevance": "Authoritative UK security sources this toolkit should cite for agent permissions and runtime controls.",
       "caution": "Departmental home is as stated on the LinkedIn page; confirm on aisi.gov.uk given recent machinery of government changes.",
       "commercialInterest": false
     },
@@ -89,7 +89,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/keith-vincent-80063a4/",
       "summary": "Event activity frames AI agents around autonomy, accountability and where control boundaries sit, and notes that customers' own agents bring new liquidity and fraud risks.",
-      "relevance": "Government legal perspective on the same question BOT answers: what an agent may do without a human.",
+      "relevance": "Government legal perspective on the same question this toolkit answers: what an agent may do without a human.",
       "caution": "Event summary written by the host firm, not by the speaker.",
       "commercialInterest": true
     },
@@ -106,7 +106,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/devina-shah-80742a11a/",
       "summary": "Activity reports the FCA's plan to become an agentic regulator, with a warning about over-reliance on a single model, platform or provider, and separately references new FCA guidance on AI in financial services.",
-      "relevance": "A UK regulator itself adopting agents: a live case for BOT's concentration-risk and vendor-neutrality guidance.",
+      "relevance": "A UK regulator itself adopting agents: a live case for this toolkit's concentration-risk and vendor-neutrality guidance.",
       "caution": "Secondary report via Law360; check the FCA's own statement.",
       "commercialInterest": true
     },
@@ -124,7 +124,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/pulse/responsible-ai-governance-beyond-department-yasmin-liverpool-feqpe",
       "summary": "LinkedIn article proposing shared accountability for AI governance (for example the CDO with the CSO) or a cross-executive AI steering group, citing the NAO finding that poor data quality is a barrier to AI in government and the Generative AI Framework for HM Government as a starting point.",
-      "relevance": "A practising government CDO's operating-model view; maps onto BOT's roles and accountability pages.",
+      "relevance": "A practising government CDO's operating-model view; maps onto this toolkit's roles and accountability pages.",
       "caution": "Predates later UK guidance that replaced the Generative AI Framework; treat as historical context.",
       "commercialInterest": false
     },
@@ -140,7 +140,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/in/melvyn-white-44450011/",
       "summary": "Profile thesis: the gap between agent adoption and the ability to govern agents is the core risk.",
-      "relevance": "A crisp framing of the governance-debt problem BOT exists to close.",
+      "relevance": "A crisp framing of the governance-debt problem this toolkit exists to close.",
       "caution": "Opinion; no evidence attached in the indexed text.",
       "commercialInterest": true
     },
@@ -157,7 +157,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/jakeboudsocq/",
       "summary": "Takeaways from the 2026 Melbourne Data Protection and Security Summit: data governance is the operating model that makes responsible AI possible at scale; uncatalogued legacy data compounds risk; Digital Transformation Agency model clauses are becoming a public sector baseline; AI governance is not set-and-forget.",
-      "relevance": "Peer-government evidence for BOT's 'know your data before AI' gate and for catalogue-first sequencing.",
+      "relevance": "Peer-government evidence for this toolkit's 'know your data before AI' gate and for catalogue-first sequencing.",
       "caution": "Australian context; DTA clauses are not UK instruments.",
       "commercialInterest": false
     },
@@ -174,7 +174,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/stephanie-ifayemi-2065081b0/",
       "summary": "Sets out priorities led by governing AI agents with accountability, security and privacy, plus stronger documentation and public reporting across the AI value chain and shared international baselines. Also notes work on how public sector AI governance differs from private sector approaches.",
-      "relevance": "Multi-stakeholder agenda that BOT's agent registry and transparency pages already address.",
+      "relevance": "Multi-stakeholder agenda that this toolkit's agent registry and transparency pages already address.",
       "caution": "Agenda-setting piece; not guidance.",
       "commercialInterest": false
     },
@@ -191,7 +191,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/upmann/",
       "summary": "As agents move from generating information to taking actions across data, tools and systems, the question becomes how governance decisions are enforced at runtime. Situates this against ISO/IEC 42001, the NIST AI Risk Management Framework and the EU AI Act.",
-      "relevance": "Matches BOT's 'the app is the leash' principle: permissions enforced by scope, not policy text.",
+      "relevance": "Matches this toolkit's 'the app is the leash' principle: permissions enforced by scope, not policy text.",
       "caution": "Author markets a proprietary governance framework.",
       "commercialInterest": true
     },
@@ -208,7 +208,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/andrearadojicic/",
       "summary": "Describes scanners that find AI agents and capture metadata on what each can do, its underlying model and its data access rights, mapped to the agent-to-agent protocol's agent card so organisations hold one registry of agents, including home-built agents and MCP servers.",
-      "relevance": "Strongest metadata link in this scan: an agent register is a metadata problem, which ties BOT to the Metadata Exchange Model and DCAT work.",
+      "relevance": "Strongest metadata link in this scan: an agent register is a metadata problem, which ties this toolkit to the Metadata Exchange Model and DCAT work.",
       "caution": "Vendor announcement relayed in another person's activity feed (indexed under Andrea Radojicic's profile).",
       "commercialInterest": true
     },
@@ -225,8 +225,8 @@
       "region": "International",
       "url": "https://www.linkedin.com/posts/trg-screen_reducing-manual-effort-is-only-part-of-the-activity-7468648666879115265-B-At",
       "summary": "Argues that governing agents that read enterprise data differs from human-era data governance because agents fail at different points in the pipeline; recommends knowing data quality signals and what data agents access before rollout. The feed also cites a Sinch survey of 2,527 senior decision-makers in which 74% had rolled back a live agent after a governance failure.",
-      "relevance": "Useful framing for BOT's data-access controls; the rollback figure is a candidate indicator.",
-      "caution": "Survey figure is vendor-reported and unverified; do not use in BOT's evidence base until the Sinch source is read.",
+      "relevance": "Useful framing for this toolkit's data-access controls; the rollback figure is a candidate indicator.",
+      "caution": "Survey figure is vendor-reported and unverified; do not use in this toolkit's evidence base until the Sinch source is read.",
       "commercialInterest": true
     },
     {
@@ -242,7 +242,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/subeer-sehgal-60488211/",
       "summary": "A playbook for governing agents: where risk concentrates, which controls hold and how to prove compliance as agent numbers grow. Warns that unvalidated feedback loops, where agents treat their own inferences as fact, are the real blind spot. The company feed claims 54% of organisations have between 1 and 100 unsanctioned agents.",
-      "relevance": "Supports BOT's agent inventory and lineage controls.",
+      "relevance": "Supports this toolkit's agent inventory and lineage controls.",
       "caution": "The 54% figure has no stated source; treat as unverified.",
       "commercialInterest": true
     },
@@ -307,7 +307,7 @@
       "region": "EU",
       "url": "https://www.linkedin.com/in/robertgasparovic/",
       "summary": "Notes the EU AI Act has applied since 2 August 2026 but Member States differ in enforcement readiness; Europe is also revisiting text-and-data-mining rules.",
-      "relevance": "Cross-border context for BOT's regulatory crosswalk.",
+      "relevance": "Cross-border context for this toolkit's regulatory crosswalk.",
       "caution": "Applicability dates differ by obligation under the Act; check the specific article before citing.",
       "commercialInterest": true
     },
@@ -324,7 +324,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/pascaljiang/",
       "summary": "Three measures effective July 2026 move China from principles to operational governance, including AI ethics guidance, a framework for anthropomorphic AI services and a policy framework for governing AI agents.",
-      "relevance": "One of the first national-level agent governance frameworks; a comparator for BOT.",
+      "relevance": "One of the first national-level agent governance frameworks; a comparator for this toolkit.",
       "caution": "Law-firm summary; the primary texts are not read.",
       "commercialInterest": true
     },
@@ -341,7 +341,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/in/anthonyanthonyakpan/",
       "summary": "An SSRN preprint (April 2026) on institutional readiness as a condition for responsible AI in the public sector, and a newsletter launched in July 2026 on institutional responsibility in AI governance.",
-      "relevance": "Academic framing of readiness that maps onto BOT's maturity and adoption model.",
+      "relevance": "Academic framing of readiness that maps onto this toolkit's maturity and adoption model.",
       "caution": "Preprint, not peer reviewed; focus is developing countries.",
       "commercialInterest": false
     },
@@ -358,8 +358,8 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/top-5-ai-governance-platforms-meeting-strictest-brad-martineau-hr8nc",
       "summary": "Compares Credo AI, IBM watsonx.governance, Holistic AI, Fiddler AI and Atlan, noting that a data governance and metadata platform such as Atlan supplies the lineage regulators expect.",
-      "relevance": "Market scan only; useful for BOT's tooling landscape, not for recommendations.",
-      "caution": "Listicle; possible commercial interest. BOT stays vendor-neutral.",
+      "relevance": "Market scan only; useful for this toolkit's tooling landscape, not for recommendations.",
+      "caution": "Listicle; possible commercial interest. this toolkit stays vendor-neutral.",
       "commercialInterest": true
     },
     {
@@ -375,7 +375,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/posts/tesssbuckley_today-uks-ai-security-institute-of-department-activity-7407352566029828097-ZTJf",
       "summary": "Post announcing that the UK AI Security Institute, part of DSIT, published its first Frontier AI Trends Report.",
-      "relevance": "A UK government evidence source on frontier AI capability and risk that BOT's assurance material can cite once read at source.",
+      "relevance": "A UK government evidence source on frontier AI capability and risk that this toolkit's assurance material can cite once read at source.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Read the report on GOV.UK before citing any finding. Older than the last scan date; indexed only now.",
       "commercialInterest": false
     },
@@ -392,7 +392,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/ai-governance-next-frontier-data-khyati-thakkar",
       "summary": "Article framing AI governance as an extension of existing data governance practice.",
-      "relevance": "Supports BOT's premise that AI and agent governance should be built on data governance foundations.",
+      "relevance": "Supports this toolkit's premise that AI and agent governance should be built on data governance foundations.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation and date unknown.",
       "commercialInterest": false
     },
@@ -408,7 +408,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/developing-ai-assurance-frameworks-heather-dawe",
       "summary": "Article on how organisations can build AI assurance frameworks.",
-      "relevance": "Possible practitioner input to BOT's assurance pillar.",
+      "relevance": "Possible practitioner input to this toolkit's assurance pillar.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation, region and date not confirmed.",
       "commercialInterest": false
     },
@@ -425,7 +425,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/rise-ai-control-planes-governing-models-agents-scale-mahmoud-abufadda-d1f5f",
       "summary": "Article on the rise of AI control planes as a way to govern models, agents and their decisions centrally.",
-      "relevance": "Relates to BOT's control-tower and agent-registry thinking: one governed layer over many agents.",
+      "relevance": "Relates to this toolkit's control-tower and agent-registry thinking: one governed layer over many agents.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation and date unknown. Check for vendor interest before citing.",
       "commercialInterest": false
     },
@@ -442,7 +442,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/posts/katharina-koerner-privacyengineering_uk-introduction-to-ai-assurance-activity-7163699729539747841-YGt8",
       "summary": "Post sharing the UK government's Introduction to AI assurance guidance.",
-      "relevance": "Points to the baseline UK assurance guidance BOT should align with.",
+      "relevance": "Points to the baseline UK assurance guidance this toolkit should align with.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Dated 2024, so background rather than new signal; check GOV.UK for the current edition.",
       "commercialInterest": false
     },
@@ -514,7 +514,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/posts/steverigby-_the-new-episode-of-the-policy-fix-looks-a-activity-7485328953637900288-lBLk",
       "summary": "Post promoting a policy podcast episode that argues UK AI policy needs a minister at Cabinet level.",
-      "relevance": "Bears on where accountability for AI sits in UK government, which shapes who owns cross-government agent and data governance that BOT supports.",
+      "relevance": "Bears on where accountability for AI sits in UK government, which shapes who owns cross-government agent and data governance that this toolkit supports.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. The argument is an opinion; the episode itself was not heard. Organisation not shown in the indexed text.",
       "commercialInterest": false
     },
@@ -530,7 +530,7 @@
       "region": "EU",
       "url": "https://www.linkedin.com/posts/civil-liberties-union-for-europe_aiact-ai-artificialintelligence-activity-7490311114979868673-cU_c",
       "summary": "Post from a European civil liberties organisation on the EU AI Act, tagged for transparency and deepfakes.",
-      "relevance": "A civil society view of the AI Act's transparency obligations, useful context for BOT's disclosure and labelling guidance when UK services interact with EU users.",
+      "relevance": "A civil society view of the AI Act's transparency obligations, useful context for this toolkit's disclosure and labelling guidance when UK services interact with EU users.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Content inferred from the post's hashtags only; read the post before citing its position.",
       "commercialInterest": false
     },
@@ -546,7 +546,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/how-make-government-data-accessible-ai-lars-malmqvist/",
       "summary": "Article on making government data usable by AI systems.",
-      "relevance": "Speaks directly to BOT's data-foundations pillar: AI-ready public data as a precondition for governed agents.",
+      "relevance": "Speaks directly to this toolkit's data-foundations pillar: AI-ready public data as a precondition for governed agents.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation, country and date not confirmed, so region is provisional. Check for vendor interest before citing. A tracking parameter was removed from the address.",
       "commercialInterest": false
     },
@@ -562,7 +562,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/framework-components-ai-governance-rob-davidson-",
       "summary": "Article setting out the building blocks of an AI governance framework.",
-      "relevance": "A practitioner checklist to compare against BOT's own framework components and spot gaps.",
+      "relevance": "A practitioner checklist to compare against this toolkit's own framework components and spot gaps.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation, region and date not confirmed.",
       "commercialInterest": false
     },
@@ -579,7 +579,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/pulse/ico-launches-guidance-aiml-privacy-shawn-r-flaherty",
       "summary": "Article on the Information Commissioner's Office launching guidance on AI, machine learning and privacy.",
-      "relevance": "Points to the UK data protection regulator's AI guidance, which BOT's data-governance controls for agents should cite.",
+      "relevance": "Points to the UK data protection regulator's AI guidance, which this toolkit's data-governance controls for agents should cite.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; date unknown, so the guidance described may since have been updated. Read the current guidance on ico.org.uk before citing.",
       "commercialInterest": false
     },
@@ -595,7 +595,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/pulse/uk-wants-ai-superpower-goes-easy-ethics-luca-sambucci",
       "summary": "Opinion article arguing that the UK's ambition on AI is not matched by its approach to ethics.",
-      "relevance": "A critical outside view of the UK's light-touch stance, useful when BOT explains why departments need their own governance rather than relying on regulation.",
+      "relevance": "A critical outside view of the UK's light-touch stance, useful when this toolkit explains why departments need their own governance rather than relying on regulation.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Opinion piece; author name taken from the article URL; date unknown, so it may predate current UK policy.",
       "commercialInterest": false
     },
@@ -612,7 +612,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/posts/paul-excell-8a41001_guidance-to-civil-servants-on-use-of-generative-activity-7088139598056284160-R28k",
       "summary": "Post sharing the UK government's guidance to civil servants on using generative AI.",
-      "relevance": "The early baseline for civil service AI use that BOT's agent guidance builds on.",
+      "relevance": "The early baseline for civil service AI use that this toolkit's agent guidance builds on.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Dated 2023, so background rather than new signal; the guidance has since been superseded by later government material, so check GOV.UK. A post by Ren Reynolds on the same guidance (30 June 2023) was also indexed and not added as a near-duplicate.",
       "commercialInterest": false
     },
@@ -628,7 +628,7 @@
       "region": "UK",
       "url": "https://www.linkedin.com/posts/emre-kazim-21784b21_the-uk-government-publishes-a-pro-innovation-activity-7046824307506745344-ZiMz",
       "summary": "Post on the UK government's publication of its pro-innovation approach to AI regulation.",
-      "relevance": "The founding UK regulatory stance (principles applied by existing regulators) that frames BOT's regulation and policy material.",
+      "relevance": "The founding UK regulatory stance (principles applied by existing regulators) that frames this toolkit's regulation and policy material.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Dated 2023, so background rather than new signal. Indexed under fi.linkedin.com; the same post path is given here at www.linkedin.com. Affiliation not shown; check for commercial interest before citing.",
       "commercialInterest": false
     },
@@ -645,7 +645,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/how-audit-ai-autonomous-agents-practical-guide-internal-khan-av3mf",
       "summary": "Article offering internal auditors and governance, risk and compliance teams a practical method for auditing AI systems and autonomous agents.",
-      "relevance": "Speaks to the third line of assurance over agents, which BOT's evidence pack and agent registry are meant to make auditable.",
+      "relevance": "Speaks to the third line of assurance over agents, which this toolkit's evidence pack and agent registry are meant to make auditable.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Surname taken from the article URL; first name, organisation, region and date not confirmed. Check for commercial interest before citing.",
       "commercialInterest": false
     },
@@ -661,7 +661,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/posts/karkera_observability-for-ai-agents-activity-7442212240864231425-dUS5",
       "summary": "Post on observability for AI agents: seeing what agents do once they are running.",
-      "relevance": "Runtime visibility is the evidence base for BOT's 'the app is the leash' controls and incident reporting; complements S11 on runtime enforcement.",
+      "relevance": "Runtime visibility is the evidence base for this toolkit's 'the app is the leash' controls and incident reporting; complements S11 on runtime enforcement.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name and organisation not shown; check for vendor interest before citing.",
       "commercialInterest": false
     },
@@ -693,7 +693,7 @@
       "region": "International",
       "url": "https://www.linkedin.com/posts/thomasdehaene_the-recent-publishing-of-the-iso42001-standard-activity-7148182353436176384-14K6",
       "summary": "Post noting that the publication of ISO/IEC 42001 had passed largely unnoticed.",
-      "relevance": "ISO/IEC 42001 is a reference standard for BOT's assurance crosswalk (also cited in S11).",
+      "relevance": "ISO/IEC 42001 is a reference standard for this toolkit's assurance crosswalk (also cited in S11).",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Dated 2024, so background rather than new signal. A post by Anders W. Tell on the same standard (15 January 2024) was also indexed and not added as a near-duplicate. Affiliation not shown.",
       "commercialInterest": false
     },
@@ -725,9 +725,201 @@
       "region": "International",
       "url": "https://www.linkedin.com/pulse/how-iso-27001-accelerates-42001-implementation-olanrele-ogundipe-h0ahe",
       "summary": "Article arguing that an existing ISO 27001 information security management system gives a head start on an ISO 42001 AI management system.",
-      "relevance": "Supports building AI governance on existing management systems rather than a new silo, the same logic BOT applies to data governance.",
+      "relevance": "Supports building AI governance on existing management systems rather than a new silo, the same logic this toolkit applies to data governance.",
       "caution": "Only the headline and URL were indexed; LinkedIn refuses page fetches, so the body was not read. Author name taken from the article URL; organisation, region and date not confirmed. Check for consultancy interest before citing.",
       "commercialInterest": false
+    },
+    {
+      "id": "S56",
+      "title": "No central record of the autonomous or agentic AI systems departments use",
+      "who": "Minister answering written question 38701",
+      "org": "House of Commons",
+      "date": "Answer published in the daily report of 1 December 2026",
+      "themes": [
+        "UK public sector",
+        "Agent registries & metadata",
+        "Regulation & policy"
+      ],
+      "region": "UK",
+      "url": "https://qna.files.parliament.uk/qnadailyreports/Written-Questions-Answers-Statements-Daily-Report-Commons-2026-12-01.pdf",
+      "summary": "Asked how many autonomous or agentic systems departments run, where and for what, the minister said that information sits with each department and that the Cabinet Office has no complete central record. A newly formed GovAI Unit is building a fuller picture.",
+      "relevance": "Until a central view exists, a department’s own register is the only place these systems are recorded. That is the case for starting one now.",
+      "caution": "The answer covers autonomous and agentic systems in central government, not every use of AI. The daily report is a long PDF: search it for 38701.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: Commons daily report (PDF)",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S57",
+      "title": "ICO call for evidence on agentic AI has closed; guidance is due in spring 2027",
+      "who": "Information Commissioner’s Office",
+      "org": "Regulator",
+      "date": "December 2026 strategy update",
+      "themes": [
+        "Regulation & policy",
+        "Agent governance"
+      ],
+      "region": "UK",
+      "url": "https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-december-2026/",
+      "summary": "The call for evidence on the data protection risks of agentic AI drew 240 responses. The regulator aims to publish guidance in spring 2027, and to consult then on a statutory code of practice for AI and automated decision-making. It has also asked departments to map where automation happens and to adopt a strategy for it.",
+      "relevance": "Agent controls written now should be easy to revise in 2027. The requests to departments can be acted on today.",
+      "caution": "Dates are aims, not commitments. Final guidance on automated decision-making is already out (9 December 2026).",
+      "commercialInterest": false,
+      "sourceLabel": "Source: ICO",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S58",
+      "title": "ICO expects privacy by design from anyone deploying consumer AI agents",
+      "who": "Information Commissioner’s Office",
+      "org": "Regulator",
+      "date": "24 November 2026",
+      "themes": [
+        "Regulation & policy",
+        "Agent governance"
+      ],
+      "region": "UK",
+      "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities/",
+      "summary": "Organisations that develop, deploy or integrate consumer-facing agents are expected to build privacy in from the start and to show, continuously, how they comply. The regulator says it will act where firms rush to market without controls that users can work with.",
+      "relevance": "The same questions suit any public service agent: what it can reach, for how long, and how a person changes that.",
+      "caution": "Written for consumer products, not for public bodies.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: ICO",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S59",
+      "title": "A playbook for agentic AI in local government",
+      "who": "Local Government Association, with a group of councils led by North Yorkshire Council",
+      "org": "Local Government Association",
+      "date": "9 October 2026",
+      "themes": [
+        "UK public sector",
+        "Agent governance"
+      ],
+      "region": "UK",
+      "url": "https://www.local.gov.uk/publications/playbook-agentic-ai-local-government",
+      "summary": "Guidance for council officers. It asks for a named service owner, technical owner and data owner for each agent, checks that grow with the effect of the decision, access limits at least as strict as those for staff, and a way to stop or reverse what an agent does.",
+      "relevance": "A public sector playbook written for agents. Its three owners map onto this toolkit’s register of agents.",
+      "caution": "Described by its authors as an initial publication. Written for councils.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: Local Government Association",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S60",
+      "title": "Missing Pieces: higher-risk systems absent from the transparency register",
+      "who": "Caroline Selman and Joseph Summers",
+      "org": "Public Law Project, funded by the Nuffield Foundation",
+      "date": "20 October 2026",
+      "themes": [
+        "UK public sector",
+        "Assurance & standards",
+        "Agent registries & metadata"
+      ],
+      "region": "UK",
+      "url": "https://publiclawproject.org.uk/resources/ai-in-public-body-decision-making/",
+      "summary": "Of 15 automated systems the researchers believe are still in use, 4 appear on the government’s register of algorithmic tools. Of 125 register entries they reviewed, one linked to an equality impact assessment.",
+      "relevance": "A register helps only if it is complete. Compare your own list of tools with what you have published.",
+      "caution": "Research by a legal charity that also campaigns on this subject. The summary page was read, not the full report.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: Public Law Project",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S63",
+      "title": "CMA: your business answers for what its AI agents do",
+      "who": "Competition and Markets Authority",
+      "org": "Regulator",
+      "date": "9 March 2026, updated 30 October 2026",
+      "themes": [
+        "Regulation & policy",
+        "Agent governance"
+      ],
+      "region": "UK",
+      "url": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents",
+      "summary": "Guidance on using agents while keeping to consumer law. If an agent breaks the law, the business using it is responsible, so agents need to be trained and checked against consumer protection rules.",
+      "relevance": "A second UK regulator placing responsibility on the organisation that deploys the agent.",
+      "caution": "Written for businesses. The publication page was read, not the full guidance.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: GOV.UK",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S65",
+      "title": "Making government datasets ready for AI",
+      "who": "Government Digital Service",
+      "org": "Government Digital Service, with two departments",
+      "date": "19 January 2026",
+      "themes": [
+        "Data foundations",
+        "UK public sector"
+      ],
+      "region": "UK",
+      "url": "https://www.gov.uk/government/publications/making-government-datasets-ready-for-ai",
+      "summary": "A framework for preparing government data for use with AI. It covers quality, governance, metadata and APIs, and asks for clear stewardship roles and human checks.",
+      "relevance": "Agents are only as good as the data they can find and understand. This is the government’s own guidance on that groundwork.",
+      "caution": "The publication page was read, not all 44 pages.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: GOV.UK",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S66",
+      "title": "FCA sets out its approach to agentic AI",
+      "who": "Financial Conduct Authority",
+      "org": "Regulator",
+      "date": "24 November 2026, updated 4 December 2026",
+      "themes": [
+        "Agent governance",
+        "Regulation & policy"
+      ],
+      "region": "UK",
+      "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
+      "summary": "Regulated firms stay responsible when they build or use agents, including ones bought from a supplier, and senior managers answer for AI in their area. Firms should know how much autonomy each system has and be able to control it in real time. They should also plan for customers who send an agent of their own.",
+      "relevance": "Named accountability, known autonomy and live control are the same three things this toolkit asks of a public body.",
+      "caution": "Applies to financial services firms, not to the public sector.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: FCA",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S68",
+      "title": "NPL asked what evidence AI testing and assurance needs",
+      "who": "National Physical Laboratory",
+      "org": "Centre for AI Measurement",
+      "date": "Closed autumn 2026",
+      "themes": [
+        "Assurance & standards",
+        "UK public sector"
+      ],
+      "region": "UK",
+      "url": "https://www.npl.co.uk/research/data-science-and-ai/call-for-evidence-ai-testing-evaluation-and-assurance-in-the-uk",
+      "summary": "The new Centre for AI Measurement asked for views on comparable ways to test and evaluate AI, and on how to support the UK’s assurance market. It plans to publish a summary of what it heard.",
+      "relevance": "Shared methods would let public bodies compare suppliers’ test results. Watch for the summary.",
+      "caution": "The call has closed and no findings have been published yet.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: NPL",
+      "evidence": "read at its own source on 24 December 2026"
+    },
+    {
+      "id": "S73",
+      "title": "AI agents acting for the public, and what that does to demand on services",
+      "who": "House of Lords Library",
+      "org": "UK Parliament",
+      "date": "10 December 2026",
+      "themes": [
+        "UK public sector",
+        "Agent governance"
+      ],
+      "region": "UK",
+      "url": "https://lordslibrary.parliament.uk/ai-agents-and-interactions-between-the-public-and-public-authorities/",
+      "summary": "A briefing on whether AI is raising the number of complaints, information requests and claims that public bodies receive. How much is down to AI is uncertain. Agents that act for people could raise it further, and could also help people who struggle to put their case.",
+      "relevance": "Governance usually covers the agents a department runs. This is about the ones that will contact it.",
+      "caution": "A summary of other people’s research and debate, not a policy position.",
+      "commercialInterest": false,
+      "sourceLabel": "Source: House of Lords Library",
+      "evidence": "read at its own source on 24 December 2026"
     }
   ],
   "scanLog": [
@@ -772,6 +964,30 @@
       "date": "24 November 2026",
       "added": "0",
       "note": "Not a scan. The two copies had diverged (D-23 again): BOT's copy held runs 4 and 6, the public site's copy held the S00 completion. Merged into one register in date order; run numbers 5 and 6 reassigned so they follow the dates."
+    },
+    {
+      "run": "8",
+      "date": "30 November 2026",
+      "added": "6",
+      "note": "Weekly scan, 11 LinkedIn-restricted extended searches (6 set queries plus 5 on current angles: National Data Library and AI-ready data, MCP and agent governance in the public sector, agent identity and ICO/DSIT guidance, agent inventories, agentic AI and metadata catalogues). Search returned titles and URLs only (no snippets), so entries are headline-level; most hits were profiles or already in the register and were skipped, as was a second post on the 2023 civil service generative AI guidance (near-duplicate of S35). Four of the six additions are on agent identity. Of the six, two are dated 2026, one is 2024 background and three are undated. Nothing pending."
+    },
+    {
+      "run": "9",
+      "date": "7 December 2026",
+      "added": "7",
+      "note": "Weekly scan, 10 LinkedIn-restricted extended searches (6 set queries plus 4 on current angles: agent inventories in government, DSIT guidance on AI agents, AI-ready data and metadata standards, EU AI Act omnibus and agentic AI). Search returned titles and URLs only (no snippets), so entries are headline-level; most hits were profiles or already in the register and were skipped, as were a second post on the 2023 civil service generative AI guidance (near-duplicate of S35) and a vendor post on the CDEI assurance portfolio (near-duplicate of the new S50). Of the seven additions, one is dated 2026, two are 2023 background and four are undated. Nothing pending."
+    },
+    {
+      "run": "10",
+      "date": "14 December 2026",
+      "added": "10",
+      "note": "Weekly scan, 10 LinkedIn-restricted extended searches (6 set queries plus 4 on current angles: agent registers and the ATRS, National Data Library and AI-ready data, accountability and human oversight for agents in UK public services, ICO guidance on agentic AI). Search returned snippets this week, so entries carry more detail than runs 8 and 9. Most hits were profiles, vendor pages or already in the register and were skipped; a second post on the ICO call for evidence was folded into S57 rather than added. Six of the ten additions are UK regulators or public bodies (ICO twice, LGA, CMA, GDS, a minister's written answer). Hit the weekly cap of 10. Nothing pending."
+    },
+    {
+      "run": "11",
+      "date": "21 December 2026",
+      "added": "10",
+      "note": "Weekly scan, 10 LinkedIn-restricted extended searches (6 set queries plus 4 on current angles: UK public sector guidance on AI agents, National Data Library and AI-ready metadata, Model Context Protocol and agent governance, the Data (Use and Access) Act and automated decision-making). Search returned snippets. Most hits were profiles, vendor pages, job adverts or already in the register and were skipped; the ICO statement on a personal AI agent launch (near-duplicate of S58), AWS Agent Registry general availability (near-duplicate of S64) and the DSIT National Data Library AI-ready update (near-duplicate of S65) were not added. Hit the weekly cap of 10, so posts on the Data (Use and Access) Act's automated decision-making changes, a techUK paper on AI assurance in critical national infrastructure and the FSB report on AI agents were left for a later scan. Five of the ten additions are UK regulators, public bodies or Parliament (FCA, ICO, NPL, DESNZ review, Lord Holmes). Nothing pending."
     }
   ]
 }
