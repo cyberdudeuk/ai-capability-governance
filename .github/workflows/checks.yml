@@ -15,7 +15,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # D-45: sixteen browser runs, the full one about three minutes and most breaks a minute or less; the check in tests/test_automation.py keeps it above that
+    timeout-minutes: 35   # D-45: seventeen browser runs, the full one about three minutes and most breaks a minute or less; the check in tests/test_automation.py keeps it above that
     permissions:
       contents: read
       issues: write
@@ -49,7 +49,7 @@ jobs:
       - name: Browser checks (runner's own Chrome; no browser download)
         run: python tools/check_browser.py
       - name: Browser check vaccinations (each must catch its deliberate break)
-        run: for b in overflow consoleerror contact evidence route pboverflow contrast search menuescape mastwrap tablecrush oneview plainsearch buried viewcontrast; do python tools/check_browser.py --break "$b"; done
+        run: for b in overflow consoleerror contact evidence route pboverflow contrast search menuescape mastwrap tablecrush oneview plainsearch buried viewcontrast landing; do python tools/check_browser.py --break "$b"; done
       - name: Health run (review date, signals freshness; on Mondays, resource links)
         id: health
         run: |

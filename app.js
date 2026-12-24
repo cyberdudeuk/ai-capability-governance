@@ -143,7 +143,8 @@
       var p = el;
       while (p) { if (p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
       if (el.tagName === 'DETAILS') el.open = true;
-      setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 60);
+      /* With one view at a time, views.js decides where to land; two scrolls raced on slow machines (D-51). */
+      setTimeout(function () { if (!root.classList.contains('view-one')) { el.scrollIntoView({ block: 'start' }); } }, 60);
     }
     window.addEventListener('hashchange', openTarget);
     openTarget();

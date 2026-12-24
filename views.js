@@ -63,7 +63,7 @@
     if (r.land.tagName === 'DETAILS') { r.land.open = true; }
     if (first && !id) { return; }
     /* Land on the target. A new view starts at its top and hands focus to its heading, so a screen reader announces it. */
-    window.setTimeout(function () {
+    var land = function () {
       var whole = r.land === r.view || r.view.classList.contains('pb-panel') || r.land === playbook || r.key === 'top' && r.land === hero;
       if (whole) { window.scrollTo({ top: 0, behavior: 'instant' }); } else { r.land.scrollIntoView({ block: 'start', behavior: 'instant' }); }
       var f = whole ? h : r.land.querySelector('summary,h2,h3') || r.land;
@@ -71,7 +71,14 @@
         if (f.tagName !== 'SUMMARY') { f.tabIndex = -1; }
         f.focus({ preventScroll: true });
       }
-    }, 80);
+    };
+    window.setTimeout(land, 80);
+    /* On a slow first load the browser does its own jump to the address after this; land again once loading ends (D-51). */
+    if (first && document.readyState !== 'complete') {
+      var moved = false;                                       // never pull back a reader who has already started
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+      window.addEventListener('load', function () { window.setTimeout(function () { if (!moved) { land(); } }, 80); }, { once: true });
+    }
   }
   if (!showAll) {
     doc.classList.add('view-one');

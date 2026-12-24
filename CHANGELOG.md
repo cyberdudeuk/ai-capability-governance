@@ -20,7 +20,7 @@ how to use it. This release changes how you find things. No guidance was removed
 - **A shorter README** that starts with what you want to do.
 - Fixed: the "How to use this guide" chapter said 87 chapters (there are 85); the contents drawer had marked Tools as New
   since 3.2.0.
-- New checks S29, S30 and B12 to B15, each proven to fail on a deliberate break. See D-47 to D-50 in the
+- New checks S29, S30 and B12 to B16, each proven to fail on a deliberate break. See D-47 to D-51 in the
   [defect register](docs/defect-register.md).
 
 ## 3.4.0, 22 November 2026: human oversight, from the RAIDU work

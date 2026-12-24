@@ -10,8 +10,8 @@
 - more than one section or chapter showing at a time, or a link landing on nothing visible (B12, D-47),
 - a plain question finding nothing useful in search (B13, D-48),
 - the answers sitting far down a phone screen (B14, D-49).
-B1 to B11 load the page with ?view=all, so they still cover every section; B12 to B15 use the page as a reader gets it,
-and B15 runs axe-core on the home, chapter, tool and search views.
+B1 to B11 load the page with ?view=all, so they still cover every section; B12 to B16 use the page as a reader gets it,
+B15 runs axe-core on the home, chapter, tool and search views, and B16 opens a view by its address and expects its top (D-51).
 
 Run: python3 tools/check_browser.py [--break overflow|consoleerror|contact|evidence]
 --break injects a deliberate fault so CI proves each check fails when it should (a vaccination).
@@ -53,7 +53,9 @@ BREAKS['oneview'] = "document.head.insertAdjacentHTML('beforeend','<style>html.v
 BREAKS['plainsearch'] = "document.getElementById('homeSearch').replaceWith(document.getElementById('homeSearch').cloneNode(true))"
 BREAKS['buried'] = "document.getElementById('top').insertAdjacentHTML('beforeend','<div style=\"height:3000px\"></div>')"
 BREAKS['viewcontrast'] = "document.head.insertAdjacentHTML('beforeend','<style>.vs label,.pb-step-t{color:#8aa6ff!important;background:#fff}</style>')"
-VIEW_BREAKS = {'oneview', 'plainsearch', 'buried', 'viewcontrast'}
+BREAKS['landing'] = ''  # applied before the page loads: a late nudge of 19px, the size of the real fault
+NUDGE = "window.addEventListener('load', () => setTimeout(() => scrollTo({top: 19, behavior: 'instant'}), 300))"
+VIEW_BREAKS = {'landing', 'oneview', 'plainsearch', 'buried', 'viewcontrast'}
 # B13: questions in ordinary words, and where a good search should send the reader (any one of these in the top three).
 ASK = {
     'which AI tools are approved': ['#q-approved'], 'can I use Copilot with sensitive information': ['#q-sensitive'],
@@ -238,6 +240,16 @@ async def run(brk):
             if far[0] > 844 or far[1] > 2 * 844:
                 found.append(f'B14 on a phone the search box ends at {far[0]}px (limit 844) and the first question starts at {far[1]}px (limit {2 * 844})')
             await pg.close()
+        if brk in (None, 'landing'):
+            for view in ('#playbook', '#ch-raiagents', '#tool-route', '#signals'):
+                pg = await b.new_page(viewport={'width': 390, 'height': 844})
+                if brk:
+                    await pg.add_init_script(NUDGE)
+                await pg.goto(home + view, wait_until='load'); await pg.wait_for_timeout(700)
+                y = await pg.evaluate('Math.round(scrollY)')
+                if y:
+                    found.append(f'B16 {view} opens {y}px down the page, not at its top')
+                await pg.close()
         if AXE.exists() and brk in (None, 'viewcontrast'):
             for w in (1280, 390):
                 for theme in ('light', 'dark'):
@@ -270,11 +282,11 @@ def main(argv=None):
     found = asyncio.run(run(a.brk))
     if a.brk:
         code = {'overflow': 'B1', 'consoleerror': 'B2', 'contact': 'B3', 'evidence': 'B4', 'route': 'B6', 'pboverflow': 'B5', 'contrast': 'B7', 'search': 'B8', 'menuescape': 'B9', 'mastwrap': 'B10', 'tablecrush': 'B11',
-                'oneview': 'B12', 'plainsearch': 'B13', 'buried': 'B14', 'viewcontrast': 'B15'}[a.brk]
+                'oneview': 'B12', 'plainsearch': 'B13', 'buried': 'B14', 'viewcontrast': 'B15', 'landing': 'B16'}[a.brk]
         ok = any(x.startswith(code) for x in found)
         print(f'Vaccination {a.brk}: {"caught" if ok else "NOT CAUGHT"}')
         return 0 if ok else 1
-    print('FAIL\n' + '\n'.join(found) if found else 'PASS: 15 browser checks at 3 widths')
+    print('FAIL\n' + '\n'.join(found) if found else 'PASS: 16 browser checks at 3 widths')
     return 1 if found else 0
 
 
