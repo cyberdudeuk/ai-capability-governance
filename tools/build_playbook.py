@@ -106,7 +106,14 @@ def inline(s):
         return (f'<a href="{esc(url)}" rel="noopener noreferrer">{text}'
                 '<span class="visually-hidden"> (opens an external website)</span></a>')
     out = re.sub(r'\[\[(.+?)\|(.+?)\]\]', link, out)
-    out = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', out)
+    # D-60: the source runs a bold label straight into its description ("Consumption costsTokens"). Separate the two.
+    def bold(m):
+        after = m.string[m.end():m.end() + 1]
+        if not m.group(1).strip() or not (after.isalpha() or after == '('):
+            return f'<strong>{m.group(1)}</strong>'
+        label = m.group(1).rstrip()
+        return f'<strong>{label}</strong>' + (': ' if label[-1].isalnum() or label[-1] == ')' else ' ')
+    out = re.sub(r'\*\*(.+?)\*\*', bold, out)
     return out.replace('**', '')
 
 
@@ -438,6 +445,12 @@ def stats_block(d, n):
         f'<li><span class="hero-statn" data-count="{v}">{v}</span><span class="hero-statl">{esc(t)}</span></li>' for v, t in items) + '</ul>'
 
 
+def chips_block(d, n, q):
+    items = [('info', sum(len(g['items']) for g in q['groups']), 'common questions'), ('gear', n['tools'], 'working tools'),
+             ('book', len(d['chapters']), 'chapters')]
+    return '<ul class="ph-chips" aria-label="What is here">' + ''.join(f'<li>{svg_icon(i)}{v} {t}</li>' for i, v, t in items) + '</ul>'
+
+
 def playbook_block(d):
     meta = d['meta']
     chs = {c['id']: c for c in d['chapters']}
@@ -525,7 +538,7 @@ def colophon_block(d):
     v = d['meta']['version']
     return (f'<div class="colophon">{qr_svg(SITE)}{code128("AICG-" + v)}'
             f'<p>Colophon: one portal, generated in part from data/playbook.json · version {esc(v)} · {esc(d["meta"]["published"])} · '
-            'Figtree and Barlow typefaces under the SIL Open Font Licence · CC BY 4.0 (content) / MIT (code)</p></div>')
+            'Figtree fallback typeface under the SIL Open Font Licence · CC BY 4.0 (content) / MIT (code)</p></div>')
 
 
 REDIRECT = """<!DOCTYPE html>
@@ -558,7 +571,7 @@ def outputs(root=ROOT):
     n = counts(root)
     page = (root / 'index.html').read_text(encoding='utf-8')
     q = json.loads((root / 'data' / 'questions.json').read_text(encoding='utf-8'))
-    for name, content in (('nav', nav_block(d)), ('questions', questions_block(q)), ('drawer', drawer_block(d, n)), ('stats', stats_block(d, n)),
+    for name, content in (('nav', nav_block(d)), ('questions', questions_block(q)), ('drawer', drawer_block(d, n)), ('stats', stats_block(d, n)), ('chips', chips_block(d, n, q)),
                           ('playbook', playbook_block(d)), ('colophon', colophon_block(d))):
         page = fill(page, name, content)
     return {root / 'index.html': page, root / 'data' / 'playbook-taxonomy.jsonld': taxonomy(d),

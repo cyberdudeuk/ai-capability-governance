@@ -246,6 +246,12 @@ def problems(root):
     for css in re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)">', s):
         check((root / css).exists(), f'S33 {css} is linked but missing')
         check(copied is not None and css in copied.group(1).split(), f'S33 pages.yml does not publish {css}')
+    # S35 (D-60): a bold label never runs straight into the next word.
+    check(not re.search(r'</strong>[A-Za-z(]', s), 'S35 a bold label runs into the word after it')
+    # S34 (ADR 0003): the portal wears the Hub's look, so the line saying it is not official must stay above the content.
+    notice = re.search(r'<p class="hub-notice">(.*?)</p>', s, re.S)
+    check(notice is not None and 'not an official government service' in notice.group(1) and notice.start() < s.find('<main'),
+          'S34 the notice that this is not an official service is missing')
     ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     check(ld is not None and json.loads(ld.group(1)).get('license') == 'https://creativecommons.org/licenses/by/4.0/',
           'S26 the page metadata must state CC BY 4.0 (D-56)')

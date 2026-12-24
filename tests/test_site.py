@@ -266,6 +266,14 @@ class Site(unittest.TestCase):
         self.edit('.github/workflows/pages.yml', 'styles.css theme.css', 'styles.css')
         self.fails_with('S33')
 
+    def test_S35_label_runs_into_text(self):
+        self.edit('index.html', '</strong>: ', '</strong>')
+        self.fails_with('S35')
+
+    def test_S34_not_official_notice_removed(self):
+        self.edit('index.html', 'not an official government service', 'a helpful service')
+        self.fails_with('S34')
+
     def edit_json(self, name, fn):
         p = self.tmp / 'data' / name
         d = json.loads(p.read_text(encoding='utf-8'))

@@ -1,6 +1,6 @@
 # AI Capability Governance and Implementation
 
-[![Version](https://img.shields.io/badge/version-3.5.1-1b41d8)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.6.0-1b41d8)](CHANGELOG.md)
 [![Checks](https://github.com/cyberdudeuk/ai-capability-governance/actions/workflows/checks.yml/badge.svg)](https://github.com/cyberdudeuk/ai-capability-governance/actions/workflows/checks.yml)
 [![gds-dtx readiness: ready with exceptions, 10 of 10 GDS Way MUST checks met](docs/conformance/badge.svg)](docs/conformance/report.md)
 [![WCAG 2.2 AA target](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA%20target-00703c)](ACCESSIBILITY.md)
@@ -30,7 +30,7 @@ officer, security team or legal advice.
 
 | | |
 |---|---|
-| **Version** | 3.5.1, 24 December 2026 ([what changed](CHANGELOG.md)) |
+| **Version** | 3.6.0, 24 December 2026 ([what changed](CHANGELOG.md)) |
 | **Review** | Last reviewed 13 November 2026 ([record](docs/content-review-2026-11-13.md)). Next review due 13 February 2027 |
 
 ## Beginner
