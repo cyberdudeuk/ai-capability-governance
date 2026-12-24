@@ -40,3 +40,17 @@ This project shares its users with the other cross-government data management pr
 - Task-based sessions on the live site, phone and desktop.
 - Run through the shared participant pool and consent route described in EST-UR-001, not separately, to avoid participant fatigue.
 - No personal data in this repository: findings are published as themes with session codes, never names.
+
+## Community feedback, November and December 2026
+A demo to a cross-government community (November 2026) is the only direct feedback so far: a few people speaking in one
+meeting, not a usability test. What they raised, and what 3.5.0 does about it:
+
+| What people said | What changed |
+| --- | --- |
+| Useful, but almost too comprehensive; help me deal with it | One section or chapter at a time; common questions first |
+| Which framework should we start from? | "What should our rules for using AI be based on?" |
+| How does it treat sustainability, equal access to skills, job security and assistive technology? | A question for each, saying plainly where the portal has no figure |
+| Do I need GitHub to use it? | The README says no; only the feedback form needs an account |
+
+**Still unknown.** Nobody has been watched using it. The next step is the first round in the field research scope above, with
+people outside data and technology included: ask each to find three answers, and record success, time and wrong turns.

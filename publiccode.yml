@@ -6,8 +6,8 @@ publiccodeYmlVersion: '0'
 name: AI Capability Governance and Implementation
 url: https://github.com/cyberdudeuk/ai-capability-governance
 landingURL: https://cyberdudeuk.github.io/ai-capability-governance/
-softwareVersion: 3.4.0
-releaseDate: '2026-11-18'
+softwareVersion: 3.5.0
+releaseDate: '2026-12-24'
 platforms:
 - web
 categories:

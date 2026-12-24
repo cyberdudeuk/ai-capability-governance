@@ -2,6 +2,26 @@
 
 The site's own changelog, with fuller wording, is in its Transparency section.
 
+## 3.5.0, 24 December 2026: answers first
+
+People at a community demo in November found the portal very useful but almost too comprehensive, and asked for help with
+how to use it. This release changes how you find things. No guidance was removed.
+
+- **One thing at a time.** The page shows one section or chapter, not all of them. On a phone the long page was 788 screens;
+  the home view is now about 9. Chapters have previous and next links and a reading time. "Show everything on one page" in
+  the footer brings the long page back, and without JavaScript the page still reads in full.
+- **Search in your own words.** The old search hid sections that lacked the exact phrase, so "which AI tools are approved"
+  found nothing. The new one ranks questions, tools, chapters and terms, and links straight to them.
+- **Sixteen common questions** on the front page, each with a short answer, its official source and what to do next. They
+  include what to base your rules on, sensitive information, note-takers, training, assistive technology, jobs and the
+  environment. They live in `data/questions.json`.
+- **Tasks first.** Common tasks come before routes by job and by level, which now open when you want them.
+- **Calmer.** The guidance strip stays still unless you start it. On phones it is hidden and the contents drawer starts closed.
+- **A shorter README** that starts with what you want to do.
+- Fixed: the "How to use this guide" chapter said 87 chapters (there are 85); the contents drawer had marked Tools as New
+  since 3.2.0.
+- New checks S29, S30 and B12 to B15, each proven to fail on a deliberate break. See D-47 to D-50 in the
+  [defect register](docs/defect-register.md).
 
 ## 3.4.0, 22 November 2026: human oversight, from the RAIDU work
 

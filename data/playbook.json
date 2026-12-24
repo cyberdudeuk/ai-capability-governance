@@ -2,8 +2,8 @@
 "meta": {
 "title": "Agent governance playbook",
 "edition": "Public edition",
-"version": "3.4.0",
-"published": "2026-11-22",
+"version": "3.5.0",
+"published": "2026-12-24",
 "nextReview": "2027-02-18",
 "licence": "CC BY 4.0",
 "provenance": "Ported from an internal AI agent governance toolkit on 18 November 2026. Each chapter was rendered, classified as public or withheld, redacted where needed and rebuilt as plain semantic content. Figures the source labels illustrative stay labelled illustrative; nothing here is an official policy position. On 22 November 2026, nine chapters were added from the Responsible AI and Data Use (RAIDU) work, classified the same way (docs/content-classification-2026-11-22-raidu.md).",
@@ -997,7 +997,7 @@
 "icon": "explore",
 "eyebrow": "Start here · orientation",
 "heading": "How to use this guide",
-"lede": "87 chapters in 12 parts. Nobody needs all of it. Pick a reading mode, then a route.",
+"lede": "Nobody needs all of it. Pick a reading mode, then a route.",
 "body": [
 {
 "t": "grid",

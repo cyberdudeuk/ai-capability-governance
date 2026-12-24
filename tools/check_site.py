@@ -79,7 +79,7 @@ def problems(root):
         check('cyberdudeuk/cyberdudeuk.github.io' not in text, f'S9 {name} still names the old repository')
     check(f"repo: '{REPO}'" in js, 'S9 app.js PAUT_CONFIG.repo is not the new repository')
     # S10 (D-06): every persona has a level and a journey; every common task has a level.
-    grid = re.search(r'<div class="grid g3" id="personaGrid">(.*?)</div>\n\s*<h3 style="margin-top:32px">Common tasks</h3>', s, re.S)
+    grid = re.search(r'<div class="grid g3" id="personaGrid">(.*?)</div>\n\s*</div></details>', s, re.S)
     check(bool(grid), 'S10 persona grid not found')
     cards = re.findall(r'<article class="card"[^>]*>.*?</article>', grid.group(1) if grid else '', re.S)
     check(len(cards) >= 6, f'S10 expected at least 6 personas, found {len(cards)}')
@@ -90,7 +90,8 @@ def problems(root):
         check('Journey:' in c, f'S10 persona "{t}" has no journey')
         for h in re.findall(r'href="#([\w-]+)"', c):
             check(f'id="{h}"' in s, f'S10 persona "{t}" links to #{h}, which does not exist')
-    tasks = re.search(r'<h3 style="margin-top:32px">Common tasks</h3>\s*<div class="grid g3">(.*?)</div>\s*<div class="callout warn"', s, re.S)
+    tasks = re.search(r'<h3 id="commonTasks">Common tasks</h3>\s*<div class="grid g3">(.*?)</div>\s*<div class="callout warn"', s, re.S)
+    check(bool(tasks), 'S10 common tasks not found')
     for c in re.findall(r'<a class="card card--link".*?</a>', tasks.group(1) if tasks else '', re.S):
         check(re.search(r'>(Beginner|Intermediate|Advanced)<', c) is not None, 'S10 a common task has no level')
     # S11 (D-07): README pointed to CHANGELOG.md and ACCESSIBILITY.md, which did not exist. Every local link must resolve.
@@ -194,7 +195,7 @@ def problems(root):
     banned = re.compile(r'\bOCDO\b|Office of the Chief Data Officer|Data Management Team|Work IQ|Private Office|\bPMO\b|Claude Portal|\.dc\.html|\(Insight I\d+|Claude’s reading|the chat’s own|RAIDU oversight chat|\bthis build\b', re.I)
     # D-40 (2026-11-22): a RAIDU risk row carried its conversation provenance ("the chat's own warning. (Insight I21,
     # Claude's reading)") into the published playbook. Conversation and build provenance is now banned too.
-    for name in ('index.html', 'playbook.html', 'app.js', 'playbook.js', 'data/playbook.json', 'data/playbook-taxonomy.jsonld', 'README.md'):
+    for name in ('index.html', 'playbook.html', 'app.js', 'playbook.js', 'views.js', 'data/questions.json', 'data/playbook.json', 'data/playbook-taxonomy.jsonld', 'README.md'):
         f = root / name
         if f.exists():
             t = f.read_text(encoding='utf-8')
@@ -215,6 +216,30 @@ def problems(root):
             want = any(x in fresh for x in part['chapters'])
             check(m is not None and ('class="pb-new"' in m.group(1)) == want,
                   f'S28 part {i} New flag does not match its chapters (expected {"a flag" if want else "none"})')
+    # S29 (D-48, 2026-12-24): the front-page questions are the first thing a new reader meets. Each has a short answer, a
+    # next step, and any source is an official one. S21 keeps the page in step with the file; S23 checks every next step lands.
+    qf = root / 'data' / 'questions.json'
+    check(qf.exists(), 'S29 data/questions.json is missing')
+    if qf.exists():
+        qs = [i for g in json.loads(qf.read_text(encoding='utf-8'))['groups'] for i in g['items']]
+        check(len({i['id'] for i in qs}) == len(qs), 'S29 duplicate question ids')
+        for i in qs:
+            n = len(i['a'].split())
+            check(n <= 65, f"S29 {i['id']} answer is {n} words; keep it to 65 or fewer")
+            check(bool(i.get('go')), f"S29 {i['id']} has no next step")
+            for u, _t in i.get('src', []):
+                check(re.match(r'https://(www\.gov\.uk|ai\.gov\.uk|ico\.org\.uk|www\.legislation\.gov\.uk|www\.ncsc\.gov\.uk)/', u) is not None,
+                      f"S29 {i['id']} source is not an official one: {u}")
+    # S30 (D-47): a script the page loads must be published and syntax-checked, or the site breaks only once it is live.
+    for js_name in re.findall(r'<script src="([\w.-]+\.js)" defer>', s):
+        for wf in ('pages.yml', 'checks.yml'):
+            f = root / '.github' / 'workflows' / wf
+            if f.exists():
+                t = f.read_text(encoding='utf-8')
+                check(f'node --check {js_name}' in t, f'S30 {wf} does not syntax-check {js_name}')
+                if wf == 'pages.yml':
+                    cp = re.search(r'cp -r (.+?) _site/', t)
+                    check(cp is not None and js_name in cp.group(1).split(), f'S30 pages.yml does not publish {js_name}')
     # S27 (D-38, 2026-11-20): four hand-typed counts said 68 sources while the library held 69 and the generated hero
     # said 69. Every prose count of sources must equal the resources in app.js. Change-log rows are history and exempt.
     n_res = len(build_static.data(js)[0]['resources'])

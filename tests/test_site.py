@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_site  # noqa: E402
 import health  # noqa: E402
 
-FILES = ['index.html', 'app.js', 'playbook.html', 'playbook.js', 'playbook.css', 'styles.css', 'fonts', 'README.md', 'CHANGELOG.md', 'ACCESSIBILITY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE', 'data', '.github', 'docs', '.gitignore', 'CITATION.cff']
+FILES = ['index.html', 'app.js', 'playbook.html', 'playbook.js', 'views.js', 'playbook.css', 'styles.css', 'fonts', 'README.md', 'CHANGELOG.md', 'ACCESSIBILITY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE', 'data', '.github', 'docs', '.gitignore', 'CITATION.cff']
 
 
 class Site(unittest.TestCase):
@@ -237,6 +237,30 @@ class Site(unittest.TestCase):
     def test_S27_changelog_history_is_exempt(self):
         self.assertFalse([x for x in check_site.problems(ROOT) if x.startswith('S27')])
         self.assertIn('automated check of all 68', (ROOT / 'index.html').read_text(encoding='utf-8'))
+
+    def edit_question(self, **change):
+        p = self.tmp / 'data' / 'questions.json'
+        d = json.loads(p.read_text(encoding='utf-8'))
+        d['groups'][0]['items'][0].update(change)
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+        self.fails_with('S29')
+
+    def test_S29_answer_too_long(self):
+        self.edit_question(a='word ' * 66)
+
+    def test_S29_no_next_step(self):
+        self.edit_question(go=[])
+
+    def test_S29_unofficial_source(self):
+        self.edit_question(src=[['https://example.com/blog', 'A blog']])
+
+    def test_S30_script_not_published(self):
+        self.edit('.github/workflows/pages.yml', 'playbook.js views.js data', 'playbook.js data')
+        self.fails_with('S30')
+
+    def test_S30_script_not_syntax_checked(self):
+        self.edit('.github/workflows/checks.yml', ' && node --check views.js', '')
+        self.fails_with('S30')
 
     def test_S14_truncated_licence(self):
         self.edit('LICENSE', 'Copyright (c) 2026 cyberdudeuk and contributors', 'Copyright (c) 2026 Em')
