@@ -240,6 +240,9 @@ def problems(root):
                 if wf == 'pages.yml':
                     cp = re.search(r'cp -r (.+?) _site/', t)
                     check(cp is not None and js_name in cp.group(1).split(), f'S30 pages.yml does not publish {js_name}')
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    check(ld is not None and json.loads(ld.group(1)).get('license') == 'https://creativecommons.org/licenses/by/4.0/',
+          'S26 the page metadata must state CC BY 4.0 (D-56)')
     # S31 (D-53): a new signal links to the thing itself, not to somebody's profile, and a held one is not on the page.
     screen = json.loads((root / 'data' / 'signals-public.json').read_text(encoding='utf-8'))
     old = set(screen['publishedBeforeScreen'])

@@ -268,6 +268,10 @@ class Site(unittest.TestCase):
         fn(d)
         p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
 
+    def test_S26_metadata_states_another_licence(self):
+        self.edit('index.html', '"license": "https://creativecommons.org/licenses/by/4.0/"', '"license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"')
+        self.fails_with('S26')
+
     def test_S31_new_signal_links_to_a_profile(self):
         self.edit_json('ai-data-governance-signals.json', lambda d: d['items'][-1].update(url='https://www.linkedin.com/in/someone/'))
         self.fails_with('S31')

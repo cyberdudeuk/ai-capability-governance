@@ -8,6 +8,7 @@ The site's own changelog, with fuller wording, is in its Transparency section.
 
 - Four entries said the ICO's guidance on automated decision-making was a draft. The final version was published on 9 December 2026 (D-54).
 - "Do we need a data protection assessment or a transparency record?" named central government departments only. Arm's length bodies that deal with the public must publish transparency records too (D-55).
+- The page metadata gave the wrong licence: the content is CC BY 4.0, not the Open Government Licence (D-56).
 - The Signals section had missed four weekly scans (D-52).
 
 ### Changed
