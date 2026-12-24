@@ -15,6 +15,7 @@ The site's own changelog, with fuller wording, is in its Transparency section.
 
 - New signals appear only if a reader can check them: the link goes to the thing itself and more than its headline was read. Ten of the 33 waiting signals now cite the regulator or public body directly; 23 are held, with the reason recorded in `data/signals-public.json` (D-53).
 - Signals read at their own source come first.
+- No signal links to a person's profile any more. Of 17 older ones that did, 3 now cite the original and 14 are removed.
 
 ### Added
 

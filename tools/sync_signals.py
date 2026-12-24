@@ -39,7 +39,7 @@ def public(master, screen):
             raise ValueError(f'{n} has fields the site does not know: {sorted(extra)}')
         if not i['url'].startswith('https://') or EMAIL.search(json.dumps(i, ensure_ascii=False)):
             raise ValueError(f'{n} has a link that is not https, or an email address')
-        if PROFILE.search(i['url']) and n not in legacy:
+        if PROFILE.search(i['url']):
             raise ValueError(f'{n} links to a personal profile')
         items.append({k: BOT.sub(r'this toolkit\1', v) if isinstance(v, str) else v for k, v in i.items()})
     return {**master, 'register': 'AI and data governance signals', 'items': items}, undecided
