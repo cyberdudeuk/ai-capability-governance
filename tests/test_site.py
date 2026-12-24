@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_site  # noqa: E402
 import health  # noqa: E402
 
-FILES = ['index.html', 'app.js', 'playbook.html', 'playbook.js', 'views.js', 'playbook.css', 'styles.css', 'fonts', 'README.md', 'CHANGELOG.md', 'ACCESSIBILITY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE', 'data', '.github', 'docs', '.gitignore', 'CITATION.cff']
+FILES = ['index.html', 'app.js', 'playbook.html', 'playbook.js', 'views.js', 'playbook.css', 'styles.css', 'theme.css', 'fonts', 'README.md', 'CHANGELOG.md', 'ACCESSIBILITY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE', 'data', '.github', 'docs', '.gitignore', 'CITATION.cff']
 
 
 class Site(unittest.TestCase):
@@ -59,7 +59,7 @@ class Site(unittest.TestCase):
         self.fails_with('S22')
 
     def test_S22_former_office_name(self):
-        self.edit('index.html', 'Same principles · any tool', 'Formerly the OCDO toolkit')
+        self.edit('index.html', 'The same principles, whichever', 'Formerly the OCDO toolkit')
         self.fails_with('S22')
 
     def test_S22_conversation_provenance_is_banned(self):
@@ -91,7 +91,7 @@ class Site(unittest.TestCase):
         self.fails_with('S23')
 
     def test_S24_masthead_repeats_old_name(self):
-        self.edit('index.html', 'Same principles · any tool', 'Formerly the AI Capability Governance (formerly the Public AI Utility Toolkit)')
+        self.edit('index.html', 'The same principles, whichever', 'Formerly the AI Capability Governance (formerly the Public AI Utility Toolkit)')
         self.fails_with('S24')
 
     def test_S25_second_portal_page_comes_back(self):
@@ -261,6 +261,18 @@ class Site(unittest.TestCase):
     def test_S30_script_not_syntax_checked(self):
         self.edit('.github/workflows/checks.yml', ' && node --check views.js', '')
         self.fails_with('S30')
+
+    def test_S33_stylesheet_not_published(self):
+        self.edit('.github/workflows/pages.yml', 'styles.css theme.css', 'styles.css')
+        self.fails_with('S33')
+
+    def test_S35_label_runs_into_text(self):
+        self.edit('index.html', '</strong>: ', '</strong>')
+        self.fails_with('S35')
+
+    def test_S34_not_official_notice_removed(self):
+        self.edit('index.html', 'not an official government service', 'a helpful service')
+        self.fails_with('S34')
 
     def edit_json(self, name, fn):
         p = self.tmp / 'data' / name

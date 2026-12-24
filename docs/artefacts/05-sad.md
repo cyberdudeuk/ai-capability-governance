@@ -22,6 +22,7 @@ These are the decisions already recorded in this repository (V):
 
 - [0001-rename-and-scope.md](../adr/0001-rename-and-scope.md)
 - [0002-actions-policy.md](../adr/0002-actions-policy.md)
+- [0003-hub-look.md](../adr/0003-hub-look.md)
 
 ## Quality attributes
 

@@ -2,6 +2,15 @@
 
 The site's own changelog, with fuller wording, is in its Transparency section.
 
+## 3.6.0, 24 December 2026: the Hub's look
+
+- The portal now looks like the Data Asset Management Hub: the same colours, masthead, menu row, banner, cards and icon tiles.
+  It keeps its own name and logo (ADR 0003).
+- A notice at the top of every page says this is not an official government service.
+- One main action on the front page, and icons on the common tasks.
+- On phones the masthead holds Search and Menu; dark mode, contrast and text size are in the menu.
+- Fixed: table headings covered the first rows (D-59), and 228 playbook labels ran into the next word (D-60).
+
 ## 3.5.1, 24 December 2026: corrections and signals
 
 ### Fixed

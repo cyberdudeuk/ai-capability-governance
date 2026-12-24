@@ -48,7 +48,10 @@ CRUSHED_JS = '''[...document.querySelectorAll('.pb-table td')].filter(c => {
 BREAKS['tablecrush'] = "document.head.insertAdjacentHTML('beforeend','<style>.pb-table{min-width:0!important}</style>')"
 BREAKS['search'] = "document.getElementById('siteSearch').replaceWith(document.getElementById('siteSearch').cloneNode(true))"
 BREAKS['menuescape'] = "document.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopImmediatePropagation(); }, true)"
-BREAKS['mastwrap'] = "document.head.insertAdjacentHTML('beforeend','<style>.top-nav a,.nav-group>summary{white-space:normal!important;padding:0 18px!important}</style>')"
+BREAKS['mastwrap'] = "document.head.insertAdjacentHTML('beforeend','<style>.brand{flex:0 0 150px!important}</style>')"
+BREAKS['mastspill'] = "document.head.insertAdjacentHTML('beforeend','<style>.hdr{flex-wrap:wrap!important}.brand{flex:0 0 100%!important}</style>')"
+BREAKS['whitehigh'] = "document.head.insertAdjacentHTML('beforeend','<style>.pb-drawer{background:#fbfcfe!important}</style>')"
+BREAKS['tablehead'] = "document.head.insertAdjacentHTML('beforeend','<style>.table-scroll thead th{position:sticky!important;top:70px!important}</style>')"
 BREAKS['oneview'] = "document.head.insertAdjacentHTML('beforeend','<style>html.view-one .v-off{display:block!important}</style>')"
 BREAKS['plainsearch'] = "document.getElementById('homeSearch').replaceWith(document.getElementById('homeSearch').cloneNode(true))"
 BREAKS['buried'] = "document.getElementById('top').insertAdjacentHTML('beforeend','<div style=\"height:3000px\"></div>')"
@@ -56,6 +59,7 @@ BREAKS['viewcontrast'] = "document.head.insertAdjacentHTML('beforeend','<style>.
 BREAKS['landing'] = ''  # applied before the page loads: a late nudge of 19px, the size of the real fault
 NUDGE = "window.addEventListener('load', () => setTimeout(() => scrollTo({top: 19, behavior: 'instant'}), 300))"
 VIEW_BREAKS = {'landing', 'oneview', 'plainsearch', 'buried', 'viewcontrast'}
+LAYOUT_BREAKS = {'mastwrap', 'mastspill', 'whitehigh', 'tablehead'}  # these need only B10 and B17 to B19
 # B13: questions in ordinary words, and where a good search should send the reader (any one of these in the top three).
 ASK = {
     'which AI tools are approved': ['#q-approved'], 'can I use Copilot with sensitive information': ['#q-sensitive'],
@@ -68,6 +72,13 @@ BREAKS['contrast'] = "document.querySelector('.btn-primary').style.color = '#d9e
 AXE = ROOT / 'node_modules' / 'axe-core' / 'axe.min.js'
 AXE_RUN = ("async () => (await axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}))"
            ".violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id + ' x' + v.nodes.length)")
+
+# D-61: axe skips text over a gradient or pattern, so for the contrast run the decoration is swapped for one flat colour:
+# the least favourable point of each gradient. The run also fails if axe still could not judge some text there.
+FLAT = '''document.head.insertAdjacentHTML('beforeend', `<style>.site-header::before,.site-header::after,.ph-card::before,.ph-card::after,.steps>li::before{content:none!important}
+  .site-header,.hero-card,.site-footer{background:#36418c!important}.ph-card{background:var(--tint2)!important}</style>`)'''
+UNSEEN = '''async () => (await axe.run(document, {runOnly: ['color-contrast']})).incomplete.flatMap(v => v.nodes)
+  .filter(n => ['pseudoContent', 'bgGradient'].includes(n.any[0]?.data?.messageKey)).map(n => String(n.target[0])).slice(0, 5)'''
 
 
 def serve():
@@ -89,7 +100,7 @@ async def run(brk):
     sizes = () if brk in VIEW_BREAKS else ((1280, 900, 'desktop'), (390, 844, 'phone'), (320, 640, 'small phone'))
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
-        for w, h, name in sizes:
+        for w, h, name in () if brk in LAYOUT_BREAKS else sizes:
             pg = await b.new_page(viewport={'width': w, 'height': h})
             errs = []
             pg.on('console', lambda m, errs=errs: errs.append(m.text) if m.type == 'error' else None)
@@ -148,6 +159,44 @@ async def run(brk):
             if m['hdr'] > 72 or m['brand'] > 44 or m['tall']:
                 found.append(f"B10 masthead wraps at {w}px: height {m['hdr']:.0f}px, wrapped {m['tall'][:3] or 'tagline'}")
             await pg.close()
+        # B17 (D-57): at every width the masthead's contents stay inside it, and an icon-only button still shows its icon.
+        # B18 (D-58): high contrast leaves no pale panel behind.
+        for w in (390, 700, 853, 1024, 1179) if sizes else ():
+            pg = await b.new_page(viewport={'width': w, 'height': 800})
+            await pg.goto(url, wait_until='load')
+            if brk in ('mastspill', 'whitehigh'):
+                await pg.evaluate(BREAKS[brk])
+            spill = await pg.evaluate("""(() => { const h = document.querySelector('.site-header').getBoundingClientRect();
+                return [...document.querySelectorAll('.hdr .brand, .hdr button, .hdr button svg')].filter(e => { const r = e.getBoundingClientRect();
+                    if (getComputedStyle(e.closest('button') || e).display === 'none') return false;
+                    return r.top < h.top - 1 || r.bottom > h.bottom + 1 || r.right > innerWidth + 1 || r.width < 12; })
+                    .map(e => e.id || e.closest('button,a')?.id || String(e.className.baseVal ?? e.className)); })()""")
+            if spill:
+                found.append(f'B17 masthead at {w}px: these spill out or are empty: {spill[:4]}')
+            if w == 1179:
+                pale = await pg.evaluate("""(() => { document.documentElement.dataset.contrast = 'high';
+                    return ['.site-header', '.hub-notice', '.ph-card', '.pb-drawer', '.section.alt', '.card'].filter(q => { const e = document.querySelector(q);
+                        const c = e && getComputedStyle(e).backgroundColor.match(/[\\d.]+/g).map(Number);
+                        return c && (c.length < 4 || c[3] > 0) && Math.max(c[0], c[1], c[2]) > 40; }); })()""")
+                if pale:
+                    found.append(f'B18 high contrast leaves a pale background on {pale}')
+            await pg.close()
+        # B19 (D-59): the heading row of a table sits above the first row, not on top of it.
+        if sizes:
+            pg = await b.new_page(viewport={'width': 1280, 'height': 900})
+            await pg.goto(url, wait_until='load')
+            if brk == 'tablehead':
+                await pg.evaluate(BREAKS[brk])
+            over = await pg.evaluate("""[...document.querySelectorAll('table')].filter(t => { const h = t.querySelector('thead th'), r = t.querySelector('tbody tr');
+                return h && r && r.offsetHeight && h.getBoundingClientRect().bottom > r.getBoundingClientRect().top + 2; })
+                .map(t => t.closest('section')?.id)""")
+            if over:
+                found.append(f'B19 table headings cover the first row in {over[:5]}')
+            await pg.close()
+        if brk in LAYOUT_BREAKS:
+            await b.close()
+            srv.shutdown()
+            return found
         # The playbook inside the portal (D-29, D-32): no sideways scroll, no console errors, and the route tool answers.
         for w, h, name in sizes:
             pg = await b.new_page(viewport={'width': w, 'height': h})
@@ -188,8 +237,12 @@ async def run(brk):
                     await pg.goto(url, wait_until='load')
                     if brk == 'contrast':
                         await pg.evaluate(BREAKS[brk])
+                    await pg.evaluate(FLAT)
                     await pg.add_script_tag(path=str(AXE))
                     bad = await pg.evaluate(AXE_RUN)
+                    unseen = await pg.evaluate(UNSEEN)
+                    if unseen:
+                        found.append(f'B7 {page} ({theme}): contrast could not be judged on {unseen}')
                     if bad:
                         found.append(f'B7 {page} ({theme}): accessibility failures {bad[:4]}')
                     await pg.close()
@@ -281,12 +334,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     found = asyncio.run(run(a.brk))
     if a.brk:
-        code = {'overflow': 'B1', 'consoleerror': 'B2', 'contact': 'B3', 'evidence': 'B4', 'route': 'B6', 'pboverflow': 'B5', 'contrast': 'B7', 'search': 'B8', 'menuescape': 'B9', 'mastwrap': 'B10', 'tablecrush': 'B11',
+        code = {'overflow': 'B1', 'consoleerror': 'B2', 'contact': 'B3', 'evidence': 'B4', 'route': 'B6', 'pboverflow': 'B5', 'contrast': 'B7', 'search': 'B8', 'menuescape': 'B9', 'mastwrap': 'B10', 'mastspill': 'B17', 'whitehigh': 'B18', 'tablehead': 'B19', 'tablecrush': 'B11',
                 'oneview': 'B12', 'plainsearch': 'B13', 'buried': 'B14', 'viewcontrast': 'B15', 'landing': 'B16'}[a.brk]
         ok = any(x.startswith(code) for x in found)
         print(f'Vaccination {a.brk}: {"caught" if ok else "NOT CAUGHT"}')
         return 0 if ok else 1
-    print('FAIL\n' + '\n'.join(found) if found else 'PASS: 16 browser checks at 3 widths')
+    print('FAIL\n' + '\n'.join(found) if found else 'PASS: 19 browser checks at 3 widths')
     return 1 if found else 0
 
 
