@@ -33,3 +33,7 @@ artefacts:
     status: present
     path: docs/artefacts/07-lld.md
     review_date: 2027-02-20
+  usability_test_pack:
+    status: present
+    path: docs/artefacts/08-usability-test-pack.md
+    review_date: 2027-02-20

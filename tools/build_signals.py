@@ -22,9 +22,14 @@ def evidence(i):
     return i.get('evidence', DEFAULT_EVIDENCE)
 
 
+def at_source(i):
+    """D-53: read at its own source, so a reader can check it. These come first."""
+    return 'linkedin.com' not in i['url']
+
+
 def section(d):
     cards = []
-    for i in d['items']:
+    for i in sorted(d['items'], key=lambda x: -int(x['id'][1:]) if at_source(x) else 1):
         tags = ''.join(f'<span class="tag {TAG.get(t, "")}">{e(t)}</span>' for t in i['themes'])
         ci = '<span class="tag">Commercial interest</span>' if i.get('commercialInterest') else ''
         cards.append(f'''<article class="card"><div class="tags"><span class="tag t-gov">{e(i["id"])}</span><span class="tag">{e(i["region"])}</span>{tags}{ci}</div>
@@ -40,8 +45,8 @@ def section(d):
  <div class="wrap">
   <span class="eyebrow">Horizon scan · AI and data governance</span>
   <h2 id="sec-h-signals">What practitioners and regulators are saying</h2>
-  <p class="lede">{n} signals on governing AI agents and the data they use, gathered from public LinkedIn content and refreshed weekly. Each names its author, links to where it was found and says how far it has been checked. Inclusion is not endorsement.</p>
-  <div class="callout"><p style="margin:0"><strong>Read with care.</strong> LinkedIn does not allow automated reading of posts, so every summary comes from search-indexed text and is paraphrased. {comm} of {n} come from vendors, consultancies or law firms and are marked. Statistics without a primary source are flagged as unverified. Check the source before you quote anything. The register is open data: <a href="data/ai-data-governance-signals.json">ai-data-governance-signals.json</a> (scanned {e(d["scanned"])}, version {e(d["version"])}).</p></div>
+  <p class="lede">{n} signals on governing AI agents and the data they use, {sum(map(at_source, d['items']))} of them read at their own source. Those come first. The rest come from public LinkedIn content. Each names its author, links to where it was found and says how far it has been checked. Inclusion is not endorsement.</p>
+  <div class="callout"><p style="margin:0"><strong>Read with care.</strong> LinkedIn does not allow automated reading of posts, so summaries of those come from search-indexed text and are paraphrased. {comm} of {n} come from vendors, consultancies or law firms and are marked. Statistics without a primary source are flagged as unverified. Check the source before you quote anything. The register is open data: <a href="data/ai-data-governance-signals.json">ai-data-governance-signals.json</a> (scanned {e(d["scanned"])}, version {e(d["version"])}).</p></div>
   <div class="grid g2" style="margin-top:18px">
 {chr(10).join(cards)}
   </div>

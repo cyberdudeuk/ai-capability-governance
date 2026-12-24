@@ -240,6 +240,22 @@ def problems(root):
                 if wf == 'pages.yml':
                     cp = re.search(r'cp -r (.+?) _site/', t)
                     check(cp is not None and js_name in cp.group(1).split(), f'S30 pages.yml does not publish {js_name}')
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    check(ld is not None and json.loads(ld.group(1)).get('license') == 'https://creativecommons.org/licenses/by/4.0/',
+          'S26 the page metadata must state CC BY 4.0 (D-56)')
+    # S31 (D-53): a new signal links to the thing itself, not to somebody's profile, and a held one is not on the page.
+    screen = json.loads((root / 'data' / 'signals-public.json').read_text(encoding='utf-8'))
+    old = set(screen['publishedBeforeScreen'])
+    for i in d['items']:
+        check('linkedin.com/in/' not in i['url'], f"S31 {i['id']} links to a personal profile")
+        check(i['id'] not in screen['held'], f"S31 {i['id']} is held back but is in the public register")
+        check(i['id'] in old or i['id'] in screen['primary'] or i['id'] in screen['published'], f"S31 {i['id']} was published without a decision")
+    check('BOT' not in s[s.find('<section id="signals"'):].split('</section>')[0], 'S31 the Signals section uses an internal name')
+    # S32 (D-54): the ICO's guidance on automated decisions is final. Calling it a draft misstates what binds readers now.
+    for f in ('index.html', 'app.js', 'data/playbook.json'):
+        t = (root / f).read_text(encoding='utf-8')
+        check(re.search(r'ADM guidance is still a draft|Draft ICO guidance explains|draft guidance under consultation', t) is None,
+              f'S32 {f} calls the final ICO guidance on automated decisions a draft')
     # S27 (D-38, 2026-11-20): four hand-typed counts said 68 sources while the library held 69 and the generated hero
     # said 69. Every prose count of sources must equal the resources in app.js. Change-log rows are history and exempt.
     n_res = len(build_static.data(js)[0]['resources'])

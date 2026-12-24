@@ -27,7 +27,7 @@
     "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#embedded-ai-applications", "AI Playbook: embedded AI applications"]],
     "go": [["ch-raidata", "How to treat transcripts and recordings"]], "also": "transcription transcript minutes recording notetaker teams"},
    {"id": "q-dpia", "q": "Do we need a data protection assessment or a transparency record?",
-    "a": "If personal data is involved, ask your data protection team early whether a data protection impact assessment (DPIA) is needed. Central government departments must also publish transparency records for the algorithmic tools in scope.",
+    "a": "If personal data is involved, ask your data protection team early whether a data protection impact assessment (DPIA) is needed. Central government departments, and arm’s length bodies that deal with the public, must also publish transparency records for the algorithmic tools in scope.",
     "src": [["https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/", "ICO: data protection impact assessments"], ["https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub", "GOV.UK: transparency recording standard"]],
     "go": [["tool-atrs", "Draft a transparency record"]], "also": "dpia atrs privacy gdpr impact assessment algorithmic"}
   ]},

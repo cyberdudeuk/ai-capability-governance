@@ -2,7 +2,7 @@
 "meta": {
 "title": "Agent governance playbook",
 "edition": "Public edition",
-"version": "3.5.0",
+"version": "3.5.1",
 "published": "2026-12-24",
 "nextReview": "2027-02-18",
 "licence": "CC BY 4.0",
@@ -50305,7 +50305,7 @@
 "h": false
 },
 {
-"v": "Since 5 February 2026 the old near-ban on solely automated decisions is replaced by Articles 22A-D: significant decisions based solely on automated processing are allowed with safeguards (information, a way to make representations, human intervention and the right to contest), with tighter limits where special category data is used. If an AI tool makes or effectively makes a significant decision without meaningful human involvement, these rules apply. The ICO's updated ADM guidance is still a draft. **Caveat:** Commenced by DUAA s.80 and Sch 6; does not apply to decisions taken before 5 Feb 2026 (SI 2026/82 reg 5). ICO consultation ran 31 Mar to 29 May 2026; final guidance not confirmed published as of 2026-10-19.",
+"v": "Since 5 February 2026 the old near-ban on solely automated decisions is replaced by Articles 22A-D: significant decisions based solely on automated processing are allowed with safeguards (information, a way to make representations, human intervention and the right to contest), with tighter limits where special category data is used. If an AI tool makes or effectively makes a significant decision without meaningful human involvement, these rules apply. The ICO published its final ADM guidance on 9 December 2026. **Caveat:** Commenced by DUAA s.80 and Sch 6; does not apply to decisions taken before 5 Feb 2026 (SI 2026/82 reg 5).",
 "h": false
 },
 {
@@ -50313,7 +50313,7 @@
 "h": false
 },
 {
-"v": "[[https://ico.org.uk/for-organisations/adm/|Automated decision-making, including profiling (ICO, draft guidance under consultation)]]",
+"v": "[[https://ico.org.uk/for-organisations/adm/|Automated decision-making, including profiling (ICO guidance, December 2026)]]",
 "h": false
 }
 ],
@@ -52693,7 +52693,7 @@
 "h": false
 },
 {
-"v": "The ICO regulates AI's use of personal data across the public and private sectors. It has committed to an AI code of practice, dedicated guidance on agentic AI and a new AI strategy with a 2026/27 workplan. Automated decision-making in public services and police facial recognition are among its priority areas. Public bodies should expect closer scrutiny of DPIAs and ADM safeguards. **Caveat:** Agentic AI guidance and the new AI strategy were not confirmed as published by 19 Oct 2026. The ADM and facial recognition priority areas come from secondary commentary.",
+"v": "The ICO regulates AI's use of personal data across the public and private sectors. It has committed to an AI code of practice, dedicated guidance on agentic AI and a new AI strategy with a 2026/27 workplan. Automated decision-making in public services and police facial recognition are among its priority areas. Public bodies should expect closer scrutiny of DPIAs and ADM safeguards. **Caveat:** The ICO aims to publish agentic AI guidance in spring 2027 (its December 2026 update). The new AI strategy was not confirmed as published by 19 Oct 2026. The ADM and facial recognition priority areas come from secondary commentary.",
 "h": false
 },
 {
@@ -53423,11 +53423,11 @@
 "h": true
 },
 {
-"v": "**UK-wide**. Guidance, Consultation",
+"v": "**UK-wide**. Guidance, Current",
 "h": false
 },
 {
-"v": "Draft ICO guidance explains when processing counts as solely automated decision-making with legal or similarly significant effects, and what safeguards are needed. Meaningful human involvement means an active review by someone with the authority and competence to change the outcome, before the decision is final, and it should be recorded. Public task is likely the relevant lawful basis for public bodies. **Caveat:** Consultation ran 31 March to 29 May 2026; final version not confirmed as published by 19 Oct 2026. The earlier version remains in use until the update is finalised.",
+"v": "ICO guidance explains when processing counts as solely automated decision-making with legal or similarly significant effects, and what safeguards are needed. Meaningful human involvement means an active review by someone with the authority and competence to change the outcome, before the decision is final, and it should be recorded. Public task is likely the relevant lawful basis for public bodies. **Caveat:** Final version published on 9 December 2026. This summary was written from the draft: read the final guidance before you rely on the detail.",
 "h": false
 },
 {
@@ -53435,7 +53435,7 @@
 "h": false
 },
 {
-"v": "[[https://ico.org.uk/for-organisations/adm/|Automated decision-making, including profiling (draft for consultation)]]",
+"v": "[[https://ico.org.uk/for-organisations/adm/|Automated decision-making, including profiling (final, December 2026)]]",
 "h": false
 }
 ],
@@ -53449,7 +53449,7 @@
 "h": false
 },
 {
-"v": "Regulations require the Information Commissioner to prepare a statutory code of practice on processing personal data when developing and using AI and automated decision-making. Once in force, courts and the ICO must take it into account, so public bodies deploying AI should expect it to become the main data protection benchmark. **Caveat:** Secondary commentary (Arnold & Porter) says the Regulations came into force on 12 May 2026 and the code is not expected to take effect until 2027; the made and in-force dates were not visible on the legislation page.",
+"v": "Regulations require the Information Commissioner to prepare a statutory code of practice on processing personal data when developing and using AI and automated decision-making. Once in force, courts and the ICO must take it into account, so public bodies deploying AI should expect it to become the main data protection benchmark. **Caveat:** Secondary commentary (Arnold & Porter) says the Regulations came into force on 12 May 2026 and the code is not expected to take effect until 2027; the ICO aims to consult on the code in spring 2027 (its December 2026 update); the made and in-force dates were not visible on the legislation page.",
 "h": false
 },
 {

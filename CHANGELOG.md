@@ -2,6 +2,25 @@
 
 The site's own changelog, with fuller wording, is in its Transparency section.
 
+## 3.5.1, 24 December 2026: corrections and signals
+
+### Fixed
+
+- Four entries said the ICO's guidance on automated decision-making was a draft. The final version was published on 9 December 2026 (D-54).
+- "Do we need a data protection assessment or a transparency record?" named central government departments only. Arm's length bodies that deal with the public must publish transparency records too (D-55).
+- The page metadata gave the wrong licence: the content is CC BY 4.0, not the Open Government Licence (D-56).
+- The Signals section had missed four weekly scans (D-52).
+
+### Changed
+
+- New signals appear only if a reader can check them: the link goes to the thing itself and more than its headline was read. Ten of the 33 waiting signals now cite the regulator or public body directly; 23 are held, with the reason recorded in `data/signals-public.json` (D-53).
+- Signals read at their own source come first.
+- No signal links to a person's profile any more. Of 17 older ones that did, 3 now cite the original and 14 are removed.
+
+### Added
+
+- `tools/sync_signals.py`, checks S31 and S32, and a health warning for "not confirmed as published" notes older than 90 days.
+
 ## 3.5.0, 24 December 2026: answers first
 
 People at a community demo in November found the portal very useful but almost too comprehensive, and asked for help with

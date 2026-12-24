@@ -262,6 +262,32 @@ class Site(unittest.TestCase):
         self.edit('.github/workflows/checks.yml', ' && node --check views.js', '')
         self.fails_with('S30')
 
+    def edit_json(self, name, fn):
+        p = self.tmp / 'data' / name
+        d = json.loads(p.read_text(encoding='utf-8'))
+        fn(d)
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+
+    def test_S26_metadata_states_another_licence(self):
+        self.edit('index.html', '"license": "https://creativecommons.org/licenses/by/4.0/"', '"license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"')
+        self.fails_with('S26')
+
+    def test_S31_new_signal_links_to_a_profile(self):
+        self.edit_json('ai-data-governance-signals.json', lambda d: d['items'][-1].update(url='https://www.linkedin.com/in/someone/'))
+        self.fails_with('S31')
+
+    def test_S31_held_signal_published(self):
+        self.edit_json('signals-public.json', lambda d: d['held'].update({'S66': 'test'}))
+        self.fails_with('S31')
+
+    def test_S31_signal_published_without_a_decision(self):
+        self.edit_json('signals-public.json', lambda d: d['primary'].pop('S66'))
+        self.fails_with('S31')
+
+    def test_S32_final_guidance_called_a_draft(self):
+        self.edit('app.js', 'Final version for the 2025 Act', 'draft guidance under consultation')
+        self.fails_with('S32')
+
     def test_S14_truncated_licence(self):
         self.edit('LICENSE', 'Copyright (c) 2026 cyberdudeuk and contributors', 'Copyright (c) 2026 Em')
         self.fails_with('S14')
@@ -311,6 +337,29 @@ class Links(unittest.TestCase):
         self.assertIsNone(check_links.withdrawal_notice('<h1>AI Playbook for the UK Government</h1><p>Updated 10 February 2025</p>'))
 
 
+class Sync(unittest.TestCase):
+    ITEM = {'id': 'S90', 'title': 't', 'url': 'https://www.gov.uk/x', 'relevance': "BOT's register"}
+
+    def run_sync(self, item=None, **screen):
+        import sync_signals
+        base = {'held': {}, 'primary': {}, 'publishedBeforeScreen': [], 'published': []}
+        return sync_signals.public({'items': [{**self.ITEM, **(item or {})}]}, {**base, **screen})
+
+    def test_new_signal_waits_for_a_decision(self):
+        out, waiting = self.run_sync()
+        self.assertEqual((out['items'], waiting), ([], ['S90']))
+
+    def test_decided_signal_is_published_without_the_internal_name(self):
+        out, waiting = self.run_sync(published=['S90'])
+        self.assertEqual(waiting, [])
+        self.assertEqual(out['items'][0]['relevance'], "this toolkit's register")
+
+    def test_profile_email_and_plain_http_are_refused(self):
+        for bad in ({'url': 'https://www.linkedin.com/in/x'}, {'title': 'write to a@b.example'}, {'url': 'http://x.example'}, {'phone': '1'}):
+            with self.assertRaises(ValueError):
+                self.run_sync(bad, published=['S90'])
+
+
 class Health(unittest.TestCase):
     HTML = '<meta name="next-review" content="2027-02-08">'
 
@@ -324,6 +373,14 @@ class Health(unittest.TestCase):
         self.assertTrue(any('review was due' in x for x in p))
         self.assertTrue(any('last scanned' in x for x in p))
         self.assertTrue(any('pending' in x for x in p))
+
+    def test_old_unconfirmed_note_is_flagged(self):
+        # D-54: the ICO published while the site still said "not confirmed as published by 19 Oct 2026".
+        import datetime as dt
+        html = self.HTML + 'final version not confirmed as published by 19 Oct 2026'
+        s = {'scanned': '2027-01-20', 'pending': []}
+        self.assertFalse(any('not confirmed' in x for x in health.problems(html, s, dt.date(2027, 1, 10))))
+        self.assertTrue(any('not confirmed' in x for x in health.problems(html, s, dt.date(2027, 1, 20))))
 
     def test_one_missed_weekly_scan_is_flagged(self):
         # D-46: on 23 November the copy was 14 days old and the 14-day limit did not fire.
