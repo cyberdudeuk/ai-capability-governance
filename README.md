@@ -116,9 +116,9 @@ The weekly signals scan runs outside the repository and proposes its update as a
 ## Part of a wider set of projects
 
 This is one of several public projects listed on the owner's launchpad at [cyberdudeuk.github.io](https://cyberdudeuk.github.io/),
-alongside the [DAM capability playbooks](https://cyberdudeuk.github.io/dam-capability-playbooks/), the
-[Data Quality Commons](https://cyberdudeuk.github.io/dq-commons/), [DCAT-AP-UK](https://cyberdudeuk.github.io/dcat-ap-uk/) and
-the [GitHub Repos Asset Catalogue](https://cyberdudeuk.github.io/github-repos-asset-catalogue/).
+alongside the [DAM capability playbooks](https://gds-dtx.github.io/dam-capability-playbooks/), the
+[Data Quality Commons](https://cyberdudeuk.github.io/dq-commons/), [DCAT-AP-UK](https://gds-dtx.github.io/dcat-ap-uk/) and
+the [GitHub Repos Asset Catalogue](https://gds-dtx.github.io/github-repos-asset-catalogue/).
 
 ## Governance and licence
 
