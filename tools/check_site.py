@@ -240,6 +240,12 @@ def problems(root):
                 if wf == 'pages.yml':
                     cp = re.search(r'cp -r (.+?) _site/', t)
                     check(cp is not None and js_name in cp.group(1).split(), f'S30 pages.yml does not publish {js_name}')
+    # S33 (ADR 0003): a stylesheet the page loads must be published too, or the live site loses its design silently.
+    pages = (root / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
+    copied = re.search(r'cp -r (.+?) _site/', pages)
+    for css in re.findall(r'<link rel="stylesheet" href="([\w.-]+\.css)">', s):
+        check((root / css).exists(), f'S33 {css} is linked but missing')
+        check(copied is not None and css in copied.group(1).split(), f'S33 pages.yml does not publish {css}')
     ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     check(ld is not None and json.loads(ld.group(1)).get('license') == 'https://creativecommons.org/licenses/by/4.0/',
           'S26 the page metadata must state CC BY 4.0 (D-56)')

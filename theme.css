@@ -1,0 +1,140 @@
+/*!
+ * AI Capability Governance and Implementation: theme.css
+ * "Signal box" identity. Loaded last, so removing its one <link> in index.html restores the earlier look.
+ * Subject: a track diagram. Every route through the portal passes a point where a person decides, and that point is
+ * always the yellow square. Yellow means nothing else here, except keyboard focus.
+ * Flat enamel surfaces, ruled lines, small corners, no gradients or drop shadows. Targets WCAG 2.2 AA.
+ * Licence: MIT.
+ */
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --c-bg:#f1f4f2; --c-bg-alt:#e8edea; --c-bg-sunken:#dfe6e2; --c-surface:#ffffff;
+  --c-text:#16211d; --c-text-muted:#45534d; --c-border:#cbd5d0; --c-border-strong:#66756e;
+  --c-brand:#0a5c4a; --c-brand-ink:#063f33; --c-brand-soft:#e2eee9;
+  --c-accent:#17653a; --c-accent-soft:#e3f0e6; --c-purple:#16211d; --c-purple-soft:#e8edea;
+  --c-warn:#754700; --c-warn-soft:#fcefcf; --c-danger:#9c2517; --c-danger-soft:#f9e6e2;
+  --c-navy:#16211d; --c-navy-deep:#16211d; --c-navy-mid:#16211d; --c-navy-glow:#16211d;
+  --person:#f6c324; --line-build:#1f4e79; --line-run:#8c2f1b; --line-ref:#4a4f57;
+  --radius:4px; --radius-sm:3px; --shadow:none; --shadow-lg:0 6px 20px rgba(22,33,29,.18);
+  --font-sign:"Barlow Semi Condensed","Arial Narrow",Figtree,Arial,sans-serif;
+}
+html[data-theme="dark"]:not([data-contrast="high"]){
+  --c-bg:#101714; --c-bg-alt:#1d2823; --c-bg-sunken:#0b110e; --c-surface:#17201c;
+  --c-text:#edf3ef; --c-text-muted:#b2beb8; --c-border:#34423c; --c-border-strong:#7b8d85;
+  --c-brand:#82d3b8; --c-brand-ink:#b0e5d3; --c-brand-soft:#17312a;
+  --c-accent:#8fd6a0; --c-accent-soft:#16301f; --c-purple:#edf3ef; --c-purple-soft:#1d2823;
+  --c-warn:#f3c56b; --c-warn-soft:#302711; --c-danger:#ffa294; --c-danger-soft:#351a15;
+  --line-build:#93bfe8; --line-run:#f0a08d; --line-ref:#b9c0c9; --shadow-lg:0 8px 24px rgba(0,0,0,.5);
+}
+html[data-contrast="high"]{--line-build:#ffff00;--line-run:#ffff00;--line-ref:#ffff00}
+
+/* Sign lettering for headings and navigation; Figtree for reading. */
+h1,h2,h3,.hero h1,.hero-card-h,.spotlight-h,.brand-t,.pb-tile-t,.pb-stat,.stat .num,.hero-statn{font-family:var(--font-sign);font-weight:700;letter-spacing:0;line-height:1.1}
+h2{font-size:clamp(1.8rem,1.3rem + 1.7vw,2.5rem)}
+h3{font-size:1.32rem}
+.pb-ch>h3{font-size:clamp(1.7rem,1.3rem + 1.2vw,2.2rem);color:var(--c-text);border-bottom:0;padding-bottom:0}
+/* Labels in sentence case: capitals slow reading and shouted on every card. */
+.eyebrow,.tag,.hero-card-k,.spotlight-k,.hero-statl,.brand small,.ticker-l,.tk-tag,.pb-dhead,.pb-dsec>summary,.pb-new,.pb-tile-n,.pb-partchip,.pb-chnum,.pb-eyebrow,.pb-r-eyebrow,.site-footer h2{text-transform:none;letter-spacing:0}
+.eyebrow,.pb-eyebrow,.pb-r-eyebrow,.hero-card-k,.spotlight-k,.pb-tile-n,.pb-partchip,.pb-chnum{font-size:.88rem;font-weight:600}
+.tag{font-size:.78rem;border-radius:3px}
+
+/* Masthead: an enamel plate with a ruled edge. */
+.site-header{background:var(--c-surface);color:var(--c-text);border-bottom:3px solid var(--c-text)}
+.brand,.brand:hover{color:var(--c-text)}
+.brand-t{font-size:1.24rem}
+.brand small{font-family:var(--font);font-weight:500;font-size:.8rem;color:var(--c-text-muted)}
+.top-nav a,.nav-group>summary,.nav-toggle{color:var(--c-text);border-radius:3px}
+.top-nav a:hover,.nav-group>summary:hover{background:var(--c-bg-alt);color:var(--c-text)}
+.nav-group>summary::after{border-color:currentColor;color:var(--c-text-muted)}
+.nav-toggle{border-color:var(--c-border-strong)}
+.nav-menu{border-radius:4px;border:1px solid var(--c-border-strong)}
+.top-nav a[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--c-brand)}
+.top-nav .nav-cta,.top-nav .nav-cta:hover{background:var(--c-brand);color:#fff;border-radius:3px}
+.top-nav .nav-cta:hover{background:var(--c-brand-ink)}
+html[data-theme="dark"] .top-nav .nav-cta,html[data-contrast="high"] .top-nav .nav-cta{color:#0b0c0c}
+.ticker-l{background:var(--c-bg-alt);color:var(--c-text);font-size:.86rem;font-weight:700}
+.icon-btn .pb-ico{color:inherit}
+
+/* Front page: the question on the left, the track diagram on the right. */
+#top.hero{background:var(--c-surface);color:var(--c-text);border-bottom:1px solid var(--c-border)}
+#top .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;padding:44px 26px 34px;align-items:center}
+#top h1{color:var(--c-text);font-size:clamp(2.35rem,1.5rem + 3.2vw,3.7rem);line-height:1;max-width:14ch}
+#top .hero-lede{color:var(--c-text-muted)}
+#top .hero-search label{color:var(--c-text)}
+.hero-status{margin:16px 0 0;font-size:.92rem;color:var(--c-text-muted)}
+#top .hero-actions{margin:0}
+#top .hero-actions .btn{padding:11px 15px;font-size:.96rem}
+.track{margin:0}
+.track svg{display:block;width:100%;height:auto}
+.track figcaption{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.92rem;color:var(--c-text-muted)}
+.person-key{width:16px;height:16px;flex:0 0 auto;background:var(--person);border:2px solid var(--c-text)}
+.tr-line{fill:none;stroke-width:9;stroke-linejoin:round}
+.tr-main{stroke:var(--c-text)}.tr-go{stroke:var(--c-accent)}.tr-reg{stroke:var(--line-build)}.tr-agent{stroke:var(--c-warn)}.tr-stop{stroke:var(--c-danger)}
+.tr-person{fill:var(--person);stroke:var(--c-text);stroke-width:3}
+.tr-t{fill:var(--c-text);font-family:var(--font-sign);font-weight:700;font-size:22px}
+.tr-s{fill:var(--c-text-muted);font-family:var(--font);font-size:14px;font-weight:500}
+.logo .lg-l{fill:none;stroke:currentColor;stroke-width:5}
+.logo .lg-b{fill:none;stroke:var(--c-brand);stroke-width:5}
+.logo .lg-p{fill:var(--person);stroke:currentColor;stroke-width:2.5}
+.site-footer .logo .lg-b{stroke:#82d3b8}
+
+/* Panels: ruled, flat, square. */
+.card,.pb-card{border:1px solid var(--c-border);border-top:1px solid var(--c-border);border-radius:4px;box-shadow:none}
+html .pb-grid>.pb-card:nth-child(n),html[data-theme="dark"]:not([data-contrast="high"]) .pb-grid>.pb-card:nth-child(n){border-top-color:var(--c-border)}
+.card--link{border-left:5px solid var(--c-brand);transition:none}
+.card--link:hover{transform:none;box-shadow:none;border-color:var(--c-text);border-left-color:var(--c-text)}
+.card--link h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+details[open]{box-shadow:none}
+.btn-primary{box-shadow:none}
+.qa[open]{border-left:5px solid var(--c-brand)}
+.hero--strip,.hero-card,.spotlight{border-radius:4px}
+.hero-card{background:none;border:0}
+.hero-card-k{color:#c8d6cf}
+.hero-card ul.ticks li::before{border-radius:0;background:#82d3b8;border-color:#82d3b8}
+.spotlight{border:0}
+.btn-purple,.btn-purple:hover{background:var(--c-brand);border-color:var(--c-brand);color:#fff}
+html[data-theme="dark"] .btn-purple,html[data-contrast="high"] .btn-purple{color:#0b0c0c}
+.btn-outline-purple{border-color:var(--c-border-strong);color:var(--c-text)}
+.btn-outline-purple:hover{background:var(--c-surface);color:var(--c-text)}
+ul.ticks li::before{border-radius:0}
+.pb-h{line-height:1.25}
+.site-footer h2{font-size:1.05rem}
+.site-footer h2,.site-footer a:hover{color:#c8d6cf}
+.pb-route-out{border-width:0 0 0 9px;border-radius:0}
+
+/* Contents: a line with a stop for each chapter. A stop fills in when its chapter has been read. */
+.pb-p1,.pb-p2,.pb-p6{--pc:#0a5c4a;--pt:#0a5c4a}
+.pb-p3,.pb-p8,.pb-p11{--pc:#1f4e79;--pt:#1f4e79}
+.pb-p4,.pb-p5{--pc:#8c2f1b;--pt:#8c2f1b}
+.pb-p7,.pb-p9,.pb-p10,.pb-p12{--pc:#4a4f57;--pt:#4a4f57}
+[class*="pb-p"]{--ps:var(--c-bg-alt)}
+html[data-theme="dark"]:not([data-contrast="high"]) :is(.pb-p1,.pb-p2,.pb-p6){--pc:#82d3b8;--pt:#82d3b8}
+html[data-theme="dark"]:not([data-contrast="high"]) :is(.pb-p3,.pb-p8,.pb-p11){--pc:#93bfe8;--pt:#93bfe8}
+html[data-theme="dark"]:not([data-contrast="high"]) :is(.pb-p4,.pb-p5){--pc:#f0a08d;--pt:#f0a08d}
+html[data-theme="dark"]:not([data-contrast="high"]) :is(.pb-p7,.pb-p9,.pb-p10,.pb-p12){--pc:#b9c0c9;--pt:#b9c0c9}
+.pb-dsec{margin:0;border-radius:0}
+.pb-dsec>summary{background:none;border-left:0;border-radius:3px;font-size:.95rem;font-weight:700;color:var(--c-text);padding:8px 8px 8px 6px}
+.pb-dsec>summary:hover{background:var(--c-bg-alt);filter:none}
+.pb-dpart{font-size:.78rem;font-weight:500;color:var(--c-text-muted);opacity:1}
+.pb-dhead{font-size:.88rem}
+.pb-dsec ul{position:relative;padding:0 0 6px;margin:0}
+.pb-dsec:not(.pb-dsec--portal) ul::before{content:"";position:absolute;left:13px;top:14px;bottom:22px;width:4px;background:var(--pc,var(--c-border-strong))}
+.pb-dsec li a{position:relative;border-radius:3px;padding-left:6px}
+.pb-dsec li a[aria-current="location"]{box-shadow:none;background:var(--c-bg-alt);font-weight:800}
+.pb-read{order:-1;width:18px;height:18px;border:4px solid var(--pc,var(--c-border-strong));background:var(--c-surface);z-index:1}
+.pb-dnum{min-width:1.9em}
+.pb-tile{background:var(--c-surface);border-top:1px solid var(--c-border);border-left:5px solid var(--pc);border-radius:4px}
+.pb-parthead{background:none;border:0;border-left:9px solid var(--pc);border-radius:0}
+.pb-partchip{background:none;border-left:0;padding:0}
+.pb-ico--part{border-radius:3px}
+.pb-bar,.pb-bar>span{border-radius:0}
+
+@media (max-width:1365px){.brand-t{font-size:1.12rem}.brand small{font-size:.74rem}}
+@media (max-width:900px){
+ #top .hero-inner{grid-template-columns:1fr;padding:24px 18px 20px;gap:22px}
+ .track{display:none}
+}
+@media print{.track{display:none}}
+@media (forced-colors:active){.person-key,.tr-person{forced-color-adjust:none}}

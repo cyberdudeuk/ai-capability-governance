@@ -44,7 +44,7 @@ jobs:
       - name: Assemble the site files only
         run: |
           mkdir _site
-          cp -r index.html styles.css app.js playbook.html playbook.css playbook.js views.js data fonts .nojekyll _site/
+          cp -r index.html styles.css theme.css app.js playbook.html playbook.css playbook.js views.js data fonts .nojekyll _site/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: {path: _site}

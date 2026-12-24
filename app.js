@@ -49,11 +49,11 @@
     var tools = document.querySelector('.hdr-tools');
     if (!tools) return;
     tools.innerHTML =
-      '<button class="icon-btn" id="searchBtn" type="button" aria-expanded="false" aria-controls="searchPanel" title="Search the whole site">&#128269; Search</button>' +
-      '<button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" title="Switch between light and dark appearance">&#127768; Dark</button>' +
-      '<button class="icon-btn" id="contrastBtn" type="button" aria-pressed="false" title="High contrast mode">&#9689; Contrast</button>' +
+      '<button class="icon-btn" id="searchBtn" type="button" aria-expanded="false" aria-controls="searchPanel" title="Search the whole site"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg> Search</button>' +
+      '<button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" title="Switch between light and dark appearance"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg> Dark</button>' +
+      '<button class="icon-btn" id="contrastBtn" type="button" aria-pressed="false" title="High contrast mode"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg> Contrast</button>' +
       '<button class="icon-btn" id="textBtn" type="button" aria-pressed="false" title="Larger text">A+ Text</button>' +
-      '<button class="icon-btn no-print" id="printBtn" type="button" title="Print or save as PDF">&#128424; Print</button>';
+      '<button class="icon-btn no-print" id="printBtn" type="button" title="Print or save as PDF"><svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg> Print</button>';
   }
 
   function applyPrefs() {
@@ -67,7 +67,7 @@
     var tb = $('themeBtn');
     if (tb) {
       tb.setAttribute('aria-pressed', String(t === 'dark'));
-      tb.innerHTML = (t === 'dark' ? '&#9728;&#65039; ' : '&#127768; ') +
+      tb.innerHTML = (t === 'dark' ? '<svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg> ' : '<svg class="pb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg> ') +
         '<span class="visually-hidden">Switch to </span>' + (t === 'dark' ? 'Light' : 'Dark');
     }
     if ($('contrastBtn')) $('contrastBtn').setAttribute('aria-pressed', String(c === 'high'));
