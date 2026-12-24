@@ -247,7 +247,7 @@ def problems(root):
     screen = json.loads((root / 'data' / 'signals-public.json').read_text(encoding='utf-8'))
     old = set(screen['publishedBeforeScreen'])
     for i in d['items']:
-        check(i['id'] in old or 'linkedin.com/in/' not in i['url'], f"S31 {i['id']} links to a personal profile")
+        check('linkedin.com/in/' not in i['url'], f"S31 {i['id']} links to a personal profile")
         check(i['id'] not in screen['held'], f"S31 {i['id']} is held back but is in the public register")
         check(i['id'] in old or i['id'] in screen['primary'] or i['id'] in screen['published'], f"S31 {i['id']} was published without a decision")
     check('BOT' not in s[s.find('<section id="signals"'):].split('</section>')[0], 'S31 the Signals section uses an internal name')
