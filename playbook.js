@@ -30,7 +30,7 @@
     if (open) { open.open = false; open.querySelector('summary').focus(); }
   });
 
-  /* Guidance in force: moves only when motion is welcome, pauses on hover, focus or the button (WCAG 2.2.2). */
+  /* Guidance in force: still unless the reader starts it; then it pauses on hover or focus and stops with the button (WCAG 2.2.2). */
   var track = $('tickerTrack'), tbtn = $('tickerBtn');
   if (track && tbtn) {
     var vp = track.parentNode;
@@ -43,14 +43,14 @@
         Array.prototype.forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
         track.appendChild(c);
       });
-      vp.classList.add('is-moving');
-      if (store.get('ticker', 'on') === 'off') { vp.classList.add('is-paused'); tbtn.setAttribute('aria-pressed', 'true'); tbtn.textContent = 'Play'; }
-      tbtn.addEventListener('click', function () {
-        var paused = vp.classList.toggle('is-paused');
-        tbtn.setAttribute('aria-pressed', String(paused));
-        tbtn.textContent = paused ? 'Play' : 'Pause';
-        store.set('ticker', paused ? 'off' : 'on');
-      });
+      /* Still until the reader asks for it: moving text is hard going for many people (D-49). */
+      var move = function (on) {
+        vp.classList.toggle('is-moving', on);
+        tbtn.textContent = on ? 'Stop moving' : 'Scroll these';
+        store.set('ticker', on ? 'on' : 'off');
+      };
+      move(store.get('ticker', 'off') === 'on');
+      tbtn.addEventListener('click', function () { move(!vp.classList.contains('is-moving')); });
     }
   }
 
@@ -61,7 +61,8 @@
     sw.setAttribute('aria-checked', String(open));
   }
   if (layout && sw) {
-    setDrawer(store.get('pbDrawer', 'open') !== 'closed');
+    /* On a phone the drawer sits above the content, so it starts closed there (D-49). */
+    setDrawer(store.get('pbDrawer', window.matchMedia('(max-width:900px)').matches ? 'closed' : 'open') !== 'closed');
     sw.addEventListener('click', function () {
       var open = sw.getAttribute('aria-checked') !== 'true';
       setDrawer(open); store.set('pbDrawer', open ? 'open' : 'closed');
@@ -130,7 +131,7 @@
       d.classList.toggle('pb-hidden', !d.querySelector('li:not(.pb-hidden)'));
     });
     res.textContent = q ? shown + ' of ' + chapters.length + ' chapters match' : '';
-    if (q && tabs.length) { select(tabs[0], false); }
+    if (q && tabs.length && !doc.classList.contains('view-one')) { select(tabs[0], false); }
   }
   if (search && res) {
     search.addEventListener('input', function () { window.clearTimeout(timer); timer = window.setTimeout(filter, 150); });

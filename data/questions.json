@@ -1,0 +1,70 @@
+{
+ "checked": "2026-12-24",
+ "note": "Short answers to questions people commonly ask about AI at work. Each answer rests on the public source it links to or on a chapter of the playbook. Generated into index.html by tools/build_playbook.py.",
+ "groups": [
+  {"name": "Before you start", "icon": "flag", "items": [
+   {"id": "q-can-i", "q": "Can I use AI for this task?",
+    "a": "Answer five short questions and you get a route: go ahead with an approved tool, register a use case, take the agent route, or stop and get advice. It is a first sort, not an approval.",
+    "go": [["tool-route", "Answer the five questions"]], "also": "allowed permitted use case start"},
+   {"id": "q-approved", "q": "Which AI tools are approved, and why are some blocked?",
+    "a": "Only your organisation can say. Look in its catalogue of approved tools, or ask your IT service desk. This site does not approve or recommend products, and approval differs between organisations.",
+    "go": [["ch-registers", "What an approved list should record"]], "also": "allowed permitted copilot claude chatgpt gemini licence license access"},
+   {"id": "q-rules", "q": "What should our rules for using AI be based on?",
+    "a": "Start with the 10 principles in the AI Playbook, then follow your own organisation’s policies, especially on security and handling data. UK law, such as data protection and equality law, applies alongside both.",
+    "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#principles", "AI Playbook: the 10 principles"]],
+    "go": [["ch-playbook", "The principles as a life cycle"], ["ch-ho-obligations", "Law and policy across the UK"], ["ch-world", "The EU AI Act and other countries"]], "also": "policy framework baseline foundation safely safe eu act strategy"}
+  ]},
+  {"name": "Use it safely", "icon": "shield", "items": [
+   {"id": "q-sensitive", "q": "Can I put official or sensitive information into an AI tool?",
+    "a": "Not into a public one. The AI Playbook says you must not enter official information into public AI applications unless it has been published or cleared for publication. For a tool your organisation has approved, its own rules decide.",
+    "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#public-ai-applications-and-web-services", "AI Playbook: public AI applications"]],
+    "go": [["ch-raidata", "Data and information controls"]], "also": "official-sensitive personal data confidential classification copilot paste upload"},
+   {"id": "q-check", "q": "How do I check what AI gives me?",
+    "a": "Treat it as a draft. Open every source it cites, check the facts and figures that matter, and have a named person take responsibility. How much checking depends on what could go wrong.",
+    "go": [["tool-triage", "Find out how much review it needs"], ["ch-ho-verification", "Ways to verify AI-assisted work"]], "also": "verify accuracy hallucination wrong mistake review sign off"},
+   {"id": "q-notes", "q": "Can I use an AI note-taker in a meeting?",
+    "a": "Ask your security team first. The AI Playbook warns that third-party transcription tools are a serious risk of data leakage, and says organisers should state up front that they are not allowed. If your organisation has approved a tool, tell people before recording starts and agree how long it is kept.",
+    "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#embedded-ai-applications", "AI Playbook: embedded AI applications"]],
+    "go": [["ch-raidata", "How to treat transcripts and recordings"]], "also": "transcription transcript minutes recording notetaker teams"},
+   {"id": "q-dpia", "q": "Do we need a data protection assessment or a transparency record?",
+    "a": "If personal data is involved, ask your data protection team early whether a data protection impact assessment (DPIA) is needed. Central government departments must also publish transparency records for the algorithmic tools in scope.",
+    "src": [["https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/", "ICO: data protection impact assessments"], ["https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub", "GOV.UK: transparency recording standard"]],
+    "go": [["tool-atrs", "Draft a transparency record"]], "also": "dpia atrs privacy gdpr impact assessment algorithmic"}
+  ]},
+  {"name": "Build, buy and show value", "icon": "gear", "items": [
+   {"id": "q-agents", "q": "How do we build and govern an AI agent?",
+    "a": "Write down what starts it, what it can reach, where people stay in control and who can stop it. Give it the least access it needs, a named owner and an entry in a register. Agents that act need more checks than tools that only draft.",
+    "go": [["ch-raiagents", "Describe your agent"], ["ch-autonomy", "Decide how far it may act alone"], ["ch-registers", "Register it"]], "also": "agentic copilot studio guardrails bot automation automate building governing others"},
+   {"id": "q-prompts", "q": "Where can I find good prompts?",
+    "a": "The AI Knowledge Hub has a library of prompts sent in by people working in government. Those marked Verified have been reviewed by professionals in the subject. Check every result, whichever prompt you use.",
+    "src": [["https://ai.gov.uk/knowledge-hub/prompts", "AI Knowledge Hub: prompt library"]],
+    "go": [["ch-skills", "Write a reusable set of instructions"]], "also": "prompt library template example examples"},
+   {"id": "q-buy", "q": "How do we buy AI, or make the case for it?",
+    "a": "Talk to commercial colleagues before you choose a supplier. Count the whole cost, including training, data work, assurance and leaving the supplier, not only licences. Say how you will measure the benefit before you begin.",
+    "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#buying-ai", "AI Playbook: buying AI"]],
+    "go": [["ch-value", "Work out cost and value"], ["ch-commercial", "What to ask suppliers"]], "also": "procurement procure business case benefits licence license cost price budget framework supplier"},
+   {"id": "q-examples", "q": "What have others in the public sector done?",
+    "a": "The case library has sourced examples from central government, councils, the devolved governments and health. Each one links to where it was published, so you can judge the evidence yourself.",
+    "go": [["ch-raicases", "Browse the case library"], ["ch-usecases", "See the kinds of use"]], "also": "case study example pilot evaluation copilot roll-out rollout template share"}
+  ]},
+  {"name": "People", "icon": "people", "items": [
+   {"id": "q-training", "q": "What training is there, and can everyone get it?",
+    "a": "Civil servants can take free AI courses on Civil Service Learning, and find more through Government Campus. If you work elsewhere, ask your learning team. Leaders should set aside learning time for every role, not only for technical staff.",
+    "src": [["https://www.gov.uk/government/collections/artificial-intelligence-resources-for-the-public-sector", "GOV.UK: AI resources for the public sector"]],
+    "go": [["ch-roles", "What to learn for your role"], ["ch-inclusion", "Support people at different starting points"]], "also": "course courses learn learning skills equality opportunity academy"},
+   {"id": "q-access", "q": "Does AI help or hinder people who use assistive technology?",
+    "a": "It can do either. A tool can cut the effort of reading and writing, or add barriers if it does not work with a screen reader or a keyboard. Test with the people who will use it before you roll it out, and keep another way to do the task.",
+    "go": [["ch-ho-neuro", "What helps, and what to watch for"], ["tool-deia", "Screen for equality and access impact"]], "also": "accessible accessibility screen reader disability disabled neurodivergent neurodiversity dyslexia wcag inclusive"},
+   {"id": "q-jobs", "q": "What will AI mean for my job and skills?",
+    "a": "This site cannot tell you what your organisation plans, so ask your manager or union. What it can do is show the known risks, such as skills fading when they are not used, and what managers should do about them.",
+    "go": [["ch-ho-risks", "Risks to skills and judgement"], ["ch-raiadoption", "How change should be led"]], "also": "job security jobs redundancy career worry worried replace workforce"},
+   {"id": "q-green", "q": "What is the environmental cost of using AI?",
+    "a": "It depends on the tool and how much you use it, and this site has no measured figure to give you. The AI Playbook asks you to use AI only when it is proportionate, and to choose the most suitable and sustainable option. Ask your supplier for energy and carbon data.",
+    "src": [["https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html#principle-2-you-use-ai-lawfully-ethically-and-responsibly", "AI Playbook: principle 2"]],
+    "go": [["ch-value", "Report carbon with cost and value"]], "also": "sustainability sustainable carbon energy environment environmental climate water green"},
+   {"id": "q-help", "q": "Something went wrong. Who do I tell?",
+    "a": "Your service owner, and the person named for AI assurance in your organisation. If information may have been exposed, report it as a security incident straight away. Report near misses too.",
+    "go": [["ch-raioperate", "How incidents are handled"], ["contact", "Report a problem with this site"]], "also": "incident breach error report help support contact near miss broken"}
+  ]}
+ ]
+}

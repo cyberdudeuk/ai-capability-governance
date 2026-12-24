@@ -1,6 +1,6 @@
 name: Publish
 # Tier 1 (ops/automation.yaml). On every push to main, runs every check again, then publishes only the site files
-# (index.html, playbook.html, styles.css, playbook.css, app.js, playbook.js, data/, fonts/) to GitHub Pages. If any check fails, nothing is published.
+# (index.html, playbook.html, styles.css, playbook.css, app.js, playbook.js, views.js, data/, fonts/) to GitHub Pages. If any check fails, nothing is published.
 # GitHub-owned Pages actions are the only actions used, each pinned to a full commit with its tag (ADR 0002).
 on:
   push:
@@ -38,12 +38,13 @@ jobs:
           python -m unittest discover -s tests
           node --check app.js
           node --check playbook.js
+          node --check views.js
           npm install --no-save --no-package-lock axe-core@4.10.3
           python tools/check_browser.py
       - name: Assemble the site files only
         run: |
           mkdir _site
-          cp -r index.html styles.css app.js playbook.html playbook.css playbook.js data fonts .nojekyll _site/
+          cp -r index.html styles.css app.js playbook.html playbook.css playbook.js views.js data fonts .nojekyll _site/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with: {path: _site}

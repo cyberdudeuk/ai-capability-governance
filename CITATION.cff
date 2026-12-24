@@ -6,8 +6,8 @@ authors:
   - name: cyberdudeuk
     orcid: "https://orcid.org/0009-0000-5880-7219"
   - name: AI Capability Governance working group
-version: 3.4.0
-date-released: 2026-11-18
+version: 3.5.0
+date-released: 2026-12-24
 license: MIT
 repository-code: https://github.com/cyberdudeuk/ai-capability-governance
 url: https://cyberdudeuk.github.io/ai-capability-governance/

@@ -546,7 +546,7 @@
     "@id": "https://cyberdudeuk.github.io/ai-capability-governance/playbook.html#part-start-here"
    },
    "skos:definition": {
-    "@value": "87 chapters in 12 parts. Nobody needs all of it. Pick a reading mode, then a route.",
+    "@value": "Nobody needs all of it. Pick a reading mode, then a route.",
     "@language": "en-GB"
    }
   },

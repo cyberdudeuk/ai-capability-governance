@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the generated parts of the single portal page from data/playbook.json (D-25, D-32).
 
-index.html is one portal. This script owns five marked blocks in it (<!-- gen:name --> ... <!-- /gen:name -->):
-the masthead menus, the contents drawer, the hero figures, the playbook and the footer colophon. It also writes
+index.html is one portal. This script owns six marked blocks in it (<!-- gen:name --> ... <!-- /gen:name -->):
+the masthead menus, the common questions (from data/questions.json), the contents drawer, the at-a-glance figures, the
+playbook and the footer colophon. It also writes
 data/playbook-taxonomy.jsonld and playbook.html, retired to a redirect into the portal. Check S21 rebuilds them
 and fails on any difference.
 Every string from the data file is escaped on output. Only two inline marks are recognised:
@@ -81,7 +82,6 @@ ICON_MAP = [
 ]
 PART_ICONS = ['flag', 'scale', 'gear', 'shield', 'chart', 'money', 'people', 'bolt', 'doc', 'book', 'robot', 'globe']
 # Part accents. Light theme uses the colour as given; dark theme lightens it in CSS.
-NEW_SINCE = '3.2.0'
 
 
 def icon_for(name):
@@ -327,7 +327,7 @@ def taxonomy(d):
 
 # Portal sections outside the playbook, in page order: (group, icon, [(id, label)]).
 GROUPS = [
-    ('Start', 'flag', [('top', 'Overview'), ('start-here', 'Find your route')]),
+    ('Start', 'flag', [('top', 'Home'), ('questions', 'Common questions'), ('start-here', 'Find your route')]),
     ('Tools', 'check', [('tools', 'All working tools'), ('tool-route', 'Can I use AI for this?'), ('tool-triage', 'Human review triage'),
                         ('tool-evidence', 'Evidence pack'), ('tool-deia', 'DEIA impact screen'), ('tool-atrs', 'Transparency record'),
                         ('tool-pqc', 'Quantum readiness'), ('tool-readability', 'Plain language')]),
@@ -377,12 +377,11 @@ def drawer_block(d, n):
     cur = d['meta']['version']
     fresh = {c['id'] for c in d['chapters'] if c.get('since') == cur}
 
-    def group(name, fam, items, new=False):
+    def group(name, fam, items):
         links = ''.join(f'<li><a href="#{esc(i)}"><span class="pb-dt">{esc(t)}</span>'
                         + (f'<span class="pb-count">{cnt[i]}</span>' if i in cnt else '') + '</a></li>' for i, t in items)
-        flag = f'<span class="pb-new" title="New in version {NEW_SINCE}">New</span>' if new else ''
         return (f'<details class="pb-dsec pb-dsec--portal" open><summary>{svg_icon(fam)}<span class="pb-dname">{esc(name)}</span>'
-                f'<span class="pb-count" aria-label="{len(items)} items">{len(items)}</span>{flag}</summary><ul>{links}</ul></details>')
+                f'<span class="pb-count" aria-label="{len(items)} items">{len(items)}</span></summary><ul>{links}</ul></details>')
     out = [group(*GROUPS[0])]
     out.append('<p class="pb-dhead">Agent governance playbook<span class="pb-dread js-only" id="pbReadAll"></span></p>')
     for i, p in enumerate(d['parts']):
@@ -398,8 +397,38 @@ def drawer_block(d, n):
                    f'<span class="pb-count" aria-label="{len(p["chapters"])} chapters">{len(p["chapters"])}</span>'
                    f'{flag}</summary><ul>{links}</ul></details>')
     for name, fam, items in GROUPS[1:]:
-        out.append(group(name, fam, items, new=(name == 'Tools')))
+        out.append(group(name, fam, items))
     return ''.join(out)
+
+
+def words(n):
+    """Words a reader meets in a chapter body, for the reading time."""
+    if isinstance(n, str):
+        return len(n.split())
+    if isinstance(n, list):
+        return sum(words(x) for x in n)
+    return sum(words(v) for k, v in n.items() if k in ('v', 'kids', 'items', 'rows'))
+
+
+def minutes(c):
+    """Reading time at 200 words a minute, rounded up. An estimate, and labelled as one ("about")."""
+    return max(1, math.ceil(words(c['body']) / 200))
+
+
+def questions_block(q):
+    """Common questions: a short answer, its public source, then where to go next. Closed by default, readable without JavaScript."""
+    out = []
+    for g in q['groups']:
+        items = []
+        for it in g['items']:
+            go = ''.join(f'<li><a href="#{esc(i)}">{esc(t)}</a></li>' for i, t in it['go'])
+            src = ''.join(f' {inline(f"[[{u}|{t}]]")}.' for u, t in it.get('src', []))
+            items.append(f'<details class="qa" id="{esc(it["id"])}" data-also="{esc(it.get("also", ""))}"><summary>{esc(it["q"])}</summary><div class="qa-body">'
+                         f'<p>{inline(it["a"])}</p><ul class="qa-go">{go}</ul>'
+                         + (f'<p class="qa-src">Source:{src}</p>' if src else '') + '</div></details>')
+        out.append(f'<div class="qa-group"><h3>{svg_icon(g["icon"])}{esc(g["name"])}</h3>{"".join(items)}</div>')
+    return (f'<div class="qa-grid">{"".join(out)}</div><p class="count-note">Sources checked on {esc(q["checked"])}. '
+            'Your organisation’s own policy comes first if it is stricter.</p>')
 
 
 def stats_block(d, n):
@@ -418,6 +447,13 @@ def playbook_block(d):
               + ''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
                         f'stroke-linecap="round" stroke-linejoin="round">{v}</symbol>' for k, v in ICONS.items())
               + '</defs></svg>')
+    order = [c for p in d['parts'] for c in p['chapters']]
+
+    def step(k, label):
+        if not 0 <= k < total:
+            return ''
+        return (f'<a class="pb-step-{label.lower()}" href="#ch-{esc(order[k])}"><span class="pb-step-k">{label}</span>'
+                f'<span class="pb-step-t">{esc(chs[order[k]]["title"])}</span></a>')
     body = []
     for i, p in enumerate(d['parts']):
         fam = PART_ICONS[i % len(PART_ICONS)]
@@ -431,9 +467,10 @@ def playbook_block(d):
             pct = round(100 * n_abs / total)
             cards.append(f'<article class="pb-ch" id="ch-{esc(cid)}" aria-labelledby="h-{esc(cid)}" data-part="{esc(p["id"])}">'
                          f'<div class="pb-chhead"><span class="pb-partchip">{svg_icon(fam)}Part {i + 1} · {esc(p["name"])}</span>'
-                         f'<span class="pb-chnum">Chapter {n_label} · {n_abs} of {total}</span>'
+                         f'<span class="pb-chnum">Chapter {n_label} · {n_abs} of {total} · about {minutes(c)} min</span>'
                          f'<span class="pb-bar" aria-hidden="true"><span style="width:{pct}%"></span></span></div>'
                          f'{eb}<h3 id="h-{esc(cid)}">{inline(c["heading"])}</h3>{lede}<div class="pb-body">{r.seq(c["body"])}</div>'
+                         f'<nav class="pb-step" aria-label="Chapters before and after {esc(c["title"])}">{step(n_abs - 2, "Previous")}{step(n_abs, "Next")}</nav>'
                          f'<p class="pb-chfoot"><a href="#playbook">Back to the contents</a> · <a href="https://github.com/{REPO}/issues/new?template=content_correction.yml" '
                          'rel="noopener noreferrer">Suggest a correction<span class="visually-hidden"> (opens GitHub)</span></a></p></article>')
         body.append(f'<section class="pb-part pb-p{i + 1}" id="part-{esc(p["id"])}" aria-labelledby="ph-{esc(p["id"])}">'
@@ -520,7 +557,8 @@ def outputs(root=ROOT):
     d = json.loads((root / 'data' / 'playbook.json').read_text(encoding='utf-8'))
     n = counts(root)
     page = (root / 'index.html').read_text(encoding='utf-8')
-    for name, content in (('nav', nav_block(d)), ('drawer', drawer_block(d, n)), ('stats', stats_block(d, n)),
+    q = json.loads((root / 'data' / 'questions.json').read_text(encoding='utf-8'))
+    for name, content in (('nav', nav_block(d)), ('questions', questions_block(q)), ('drawer', drawer_block(d, n)), ('stats', stats_block(d, n)),
                           ('playbook', playbook_block(d)), ('colophon', colophon_block(d))):
         page = fill(page, name, content)
     return {root / 'index.html': page, root / 'data' / 'playbook-taxonomy.jsonld': taxonomy(d),
