@@ -59,6 +59,7 @@ BREAKS['viewcontrast'] = "document.head.insertAdjacentHTML('beforeend','<style>.
 BREAKS['landing'] = ''  # applied before the page loads: a late nudge of 19px, the size of the real fault
 NUDGE = "window.addEventListener('load', () => setTimeout(() => scrollTo({top: 19, behavior: 'instant'}), 300))"
 VIEW_BREAKS = {'landing', 'oneview', 'plainsearch', 'buried', 'viewcontrast'}
+LAYOUT_BREAKS = {'mastwrap', 'mastspill', 'whitehigh', 'tablehead'}  # these need only B10 and B17 to B19
 # B13: questions in ordinary words, and where a good search should send the reader (any one of these in the top three).
 ASK = {
     'which AI tools are approved': ['#q-approved'], 'can I use Copilot with sensitive information': ['#q-sensitive'],
@@ -99,13 +100,13 @@ async def run(brk):
     sizes = () if brk in VIEW_BREAKS else ((1280, 900, 'desktop'), (390, 844, 'phone'), (320, 640, 'small phone'))
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
-        for w, h, name in sizes:
+        for w, h, name in () if brk in LAYOUT_BREAKS else sizes:
             pg = await b.new_page(viewport={'width': w, 'height': h})
             errs = []
             pg.on('console', lambda m, errs=errs: errs.append(m.text) if m.type == 'error' else None)
             pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)))
             await pg.goto(url, wait_until='load')
-            if brk in BREAKS and brk not in PB_BREAKS | VIEW_BREAKS and brk not in ('contrast', 'mastspill', 'whitehigh', 'tablehead'):
+            if brk in BREAKS and brk not in PB_BREAKS | VIEW_BREAKS and brk != 'contrast':
                 await pg.evaluate(BREAKS[brk])
             sw = await pg.evaluate('document.documentElement.scrollWidth')
             if sw > w:
@@ -192,6 +193,10 @@ async def run(brk):
             if over:
                 found.append(f'B19 table headings cover the first row in {over[:5]}')
             await pg.close()
+        if brk in LAYOUT_BREAKS:
+            await b.close()
+            srv.shutdown()
+            return found
         # The playbook inside the portal (D-29, D-32): no sideways scroll, no console errors, and the route tool answers.
         for w, h, name in sizes:
             pg = await b.new_page(viewport={'width': w, 'height': h})
